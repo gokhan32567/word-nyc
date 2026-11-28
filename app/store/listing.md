@@ -8,7 +8,7 @@ are Apple's; every field below fits.
 | Field | Value |
 |---|---|
 | Name (30) | `Word NYC: Live Music Tonight` |
-| Subtitle (30) | `Amazing music near you` |
+| Subtitle (30) | `Music, concerts, gigs near you` |
 | Bundle ID | `com.wordnyc.app` |
 | SKU | `word-nyc-ios` |
 | Primary category | Music |
