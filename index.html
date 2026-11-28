@@ -182,7 +182,17 @@
       position: sticky; top: 0; z-index: 5; background: var(--ink-2);
       margin: 0 calc(-1 * max(18px, env(safe-area-inset-left))); padding: 2px max(18px, env(safe-area-inset-left)) 0;
     }
-    .search { position: relative; margin: 0 0 8px; }
+    .search-row { display: flex; gap: 8px; align-items: stretch; margin: 0 0 8px; }
+    .search { position: relative; margin: 0; flex: 1; min-width: 0; }
+    .near-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--ink); color: var(--soft); font: 600 14px var(--text); white-space: nowrap; cursor: pointer;
+    }
+    .near-btn[aria-pressed="true"] { background: #4c8dff; border-color: #4c8dff; color: #fff; }
+    .near-btn.busy { opacity: .6; }
+    .row .dist { font-size: 12px; font-weight: 600; color: #8fb6ff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .me-dot { width: 16px; height: 16px; border-radius: 50%; background: #4c8dff; border: 3px solid #fff;
+              box-shadow: 0 0 0 6px rgba(76, 141, 255, .25), 0 1px 4px rgba(0, 0, 0, .4); }
     .search input {
       width: 100%; padding: 9px 34px 9px 34px; border-radius: 10px; border: 1px solid var(--line);
       background: var(--ink); color: var(--paper); font: 15px/1.3 var(--text); -webkit-appearance: none; appearance: none;
@@ -482,10 +492,15 @@
       </div>
       <p class="note" id="list-note" hidden></p>
       <div class="filters">
+        <div class="search-row">
         <div class="search">
           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="Search artist, show or venue" aria-label="Search tonight's shows by artist, show or venue" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <input id="search" type="search" placeholder="Search artist or venue" aria-label="Search tonight's shows by artist, show or venue" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
           <button class="clear" id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <button class="near-btn" id="near-btn" type="button" aria-pressed="false" aria-label="Sort shows by distance from you">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7.5 2.9L13.4 21z"/></svg>Near me
+        </button>
         </div>
         <div class="chips" id="genre-chips" role="group" aria-label="Filter by genre"></div>
         <div class="chips sub" id="sub-chips" role="group" aria-label="Filter by style" hidden></div>
@@ -847,6 +862,7 @@
     searchTimer = setTimeout(() => { if (EVENTS.some(passesGenre)) fitAll(true); }, 500);
   }
   $('search').addEventListener('input', onSearch);
+  $('near-btn').addEventListener('click', () => (myPos ? nearOff() : nearOn()));
   $('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
   $('search').addEventListener('focus', () => { // phones: open the list to full height while typing
     if (!isWide()) { document.body.classList.remove('drawer-collapsed'); document.body.classList.add('drawer-full'); }
@@ -970,8 +986,48 @@
           ${ev.performers.length ? `<span class="who">${esc(ev.performers.join(', '))}</span>` : ''}
           <span class="where">${esc(ev.venue)}</span>
         </span>
-        <span class="side">${ev.sponsored ? '<span class="tag">Sponsored</span>' : ''}<span class="genre">${esc(subOf(ev) || ev.genre)}</span>${WN.favs.has(venueSlug(ev.venue)) ? '<span class="faved" aria-label="A venue you follow">&#9829;</span>' : ''}</span>
+        <span class="side">${ev.sponsored ? '<span class="tag">Sponsored</span>' : ''}${myPos && ev.lat != null ? `<span class="dist">${fmtDist(distMi(ev))}</span>` : ''}<span class="genre">${esc(subOf(ev) || ev.genre)}</span>${WN.favs.has(venueSlug(ev.venue)) ? '<span class="faved" aria-label="A venue you follow">&#9829;</span>' : ''}</span>
       </button>`;
+  }
+
+  /* ---------- Near me: location stays on the device, never sent anywhere ---------- */
+  let myPos = null, meMarker = null;
+  function distMi(ev) {
+    if (!myPos || ev.lat == null) return 1e9;
+    const R = 3958.8, rad = Math.PI / 180, dLat = (ev.lat - myPos.lat) * rad, dLng = (ev.lng - myPos.lng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(myPos.lat * rad) * Math.cos(ev.lat * rad) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  const fmtDist = (mi) => (mi < 0.1 ? '< 0.1 mi' : mi < 10 ? `${mi.toFixed(1)} mi` : `${Math.round(mi)} mi`);
+  function nearOff() {
+    myPos = null;
+    if (meMarker) { meMarker.remove(); meMarker = null; }
+    $('near-btn').setAttribute('aria-pressed', 'false');
+    render();
+  }
+  function nearOn() {
+    const btn = $('near-btn');
+    if (!navigator.geolocation) { alertNote('Location isn’t available on this device.'); return; }
+    btn.classList.add('busy');
+    navigator.geolocation.getCurrentPosition((p) => {
+      btn.classList.remove('busy');
+      myPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      btn.setAttribute('aria-pressed', 'true');
+      if (map) {
+        if (!meMarker) { const el = document.createElement('div'); el.className = 'me-dot'; meMarker = new maplibregl.Marker({ element: el }); }
+        meMarker.setLngLat([myPos.lng, myPos.lat]).addTo(map);
+        if (distMi({ lat: 40.73, lng: -73.99 }) < 40) map.flyTo({ center: [myPos.lng, myPos.lat], zoom: Math.max(map.getZoom(), 13.5) });
+      }
+      render();
+      $('event-list').scrollTop = 0;
+    }, (err) => {
+      btn.classList.remove('busy');
+      alertNote(err.code === 1 ? 'Location is off for Word NYC. Turn it on in your settings to sort by distance.' : 'Couldn’t find your location. Try again in a moment.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+  }
+  function alertNote(msg) { // a quiet line in the list, never a browser dialog
+    const n = $('list-note'); n.hidden = false; n.textContent = msg;
+    clearTimeout(alertNote.t); alertNote.t = setTimeout(() => { n.hidden = true; }, 6000);
   }
 
   function render() {
@@ -980,7 +1036,11 @@
       .filter(passesGenre)
       .map((ev) => ({ ev, st: statusOf(ev, now) }))
       // sponsored shows go first until they end; then live, starting soon, later, ended
-      .sort((a, b) => prio(a) - prio(b) || (a.ev.start ?? 1e9) - (b.ev.start ?? 1e9));
+      .sort(myPos
+        // Near me: sponsored first while on, ended shows last, everything else nearest first
+        ? (a, b) => (a.st.key === 'ended') - (b.st.key === 'ended') || (prio(a) === -1 ? -1 : 0) - (prio(b) === -1 ? -1 : 0) ||
+                    distMi(a.ev) - distMi(b.ev) || (a.ev.start ?? 1e9) - (b.ev.start ?? 1e9)
+        : (a, b) => prio(a) - prio(b) || (a.ev.start ?? 1e9) - (b.ev.start ?? 1e9));
 
     // pins (hide the ones filtered out by genre)
     const visible = new Set(rows.map((r) => r.ev.id));
