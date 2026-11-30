@@ -1,24 +1,32 @@
-# Coverage audit, 2026-11-17 to 2026-11-23
+# Coverage audit, 2026-11-24 to 2026-11-30
 
-Total shows: 1097 over 7 days, at 157 venues.
+Total shows: 882 over 7 days, at 157 venues.
 
 ## Nightly venues with empty days
-- Smoke Jazz Club: 2026-11-17, 2026-11-18, 2026-11-23
-- The Iridium: 2026-11-17, 2026-11-18, 2026-11-21, 2026-11-22
-- Zinc Bar: 2026-11-17, 2026-11-18, 2026-11-20
-- Village Vanguard: 2026-11-18, 2026-11-23
-- Arthur's Tavern: 2026-11-18
-- Bar LunÀtico: 2026-11-21
+- Smoke Jazz Club: 2026-11-24, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30
+- The Iridium: 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30
+- Zinc Bar: 2026-11-24, 2026-11-25, 2026-11-27
+- Village Vanguard: 2026-11-26, 2026-11-28, 2026-11-29, 2026-11-30
+- Barbès: 2026-11-26
+- Arthur's Tavern: 2026-11-27, 2026-11-28, 2026-11-29
+- Bar LunÀtico: 2026-11-27, 2026-11-28
 
 ## Our venues with no shows all week
 - 503 Social Club
 - 92NY
 - Americas Society
+- Apollo Theater
 - Areté Venue & Gallery
 - Arlene's Grocery
+- Austrian Cultural Forum
+- BRIC House
 - Baryshnikov Arts
+- Basement
 - Bembe
+- Bronx Music Hall
 - Bronx Opera
+- Brooklyn Conservatory of Music
+- Chamber Music Society of Lincoln Center
 - Chelsea Table + Stage
 - Christ & St. Stephen's Church
 - Church of Saint Mary the Virgin
@@ -26,27 +34,38 @@ Total shows: 1097 over 7 days, at 157 venues.
 - Church of St. Luke in the Fields
 - Church of the Ascension
 - Club Bonafide
-- Fifth Avenue Presbyterian Church
+- Culture Lab LIC
+- Danspace Project
+- DiMenna Center for Classical Music
 - Flushing Town Hall
 - Forest Hills Stadium
+- Gibney
 - Ginny's Supper Club
 - Good Room
+- Grace Church
+- Greenwich House Music School
 - Harlem Stage
 - Holy Trinity Lutheran Church
 - Hostos Center for the Arts & Culture
+- ISSUE Project Room
 - Joe's Pub
-- Knockdown Center
+- Kings Theatre
 - Kupferberg Center for the Arts
 - La MaMa
 - La Tóxica
+- Le Bain
+- Lincoln Center
 - Manhattan School of Music
 - Mannes School of Music
 - Mehanata Bulgarian Bar
 - Merkin Hall
 - Miller Theatre
+- Mise-en Place
+- Monty Hall
 - National Jazz Museum in Harlem
+- National Sawdust
 - New York City Center
-- Nowadays
+- New York Live Arts
 - Our Wicked Lady
 - Paddy Reilly's Music Bar
 - Park Avenue Armory
@@ -55,29 +74,42 @@ Total shows: 1097 over 7 days, at 157 venues.
 - Prospect Park Bandshell
 - Regina Opera
 - Rockwood Music Hall
+- Roulette
+- Saint Peter's Church
+- Scholes Street Studio
+- Sheen Center
+- Sistas' Place
 - Skinny Dennis
-- Soapbox Gallery
+- St. Ann & the Holy Trinity
+- St. George Theatre
 - St. Patrick's Cathedral
 - Sunnyvale
 - TV Eye
 - Tenri Cultural Institute
+- Terminal 5
+- The Back Room
 - The Flatiron Room
+- The Iridium
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
 - The Shed
+- The Stone
 - Trinity Church Wall Street
 - White Eagle Hall
+- Works & Process at the Guggenheim
 
 ## Venues that block us or failed most days
 - 92NY
 - Americas Society
 - Arlene's Grocery
-- Baryshnikov Arts
 - Berlin
+- Brooklyn Bowl
+- Brooklyn Paramount
 - Club Bonafide
-- Downtown Music Gallery
+- Gramercy Theatre
+- Irving Plaza
 - Joe's Pub
-- Littlefield
+- Lucille's Harlem
 - Manhattan School of Music
 - Mannes School of Music
 - Marjorie Eliot's Parlor Jazz
@@ -86,30 +118,23 @@ Total shows: 1097 over 7 days, at 157 venues.
 - Nowadays
 - Park Avenue Armory
 - Rockwood Music Hall
-- Sid Gold's Request Room
 - Skinny Dennis
 - St. Patrick's Cathedral
 - TV Eye
+- The Bell House
 - The Cutting Room
 - The Juilliard School
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
+- Warsaw
 - Works & Process at the Guggenheim
-- Zinc Bar
 
 ## Venues with shows (Ticketmaster/submissions) not on our list
-- Jazzcultural (17 shows)
-- Night Club 101 (11 shows)
-- Booth Theatre (7 shows)
-- Palace Theatre-NY (6 shows)
-- The Apollo's Victoria Theater 1 (4 shows)
+- Jazzcultural (7 shows)
+- Night Club 101 (6 shows)
+- Palladium Times Square  (5 shows)
 - BrownstoneJAZZ (4 shows)
-- Barclays Center (3 shows)
-- Palladium Times Square  (3 shows)
-- Madison Square Garden (2 shows)
-- Hill Country Live (2 shows)
+- Booth Theatre (2 shows)
+- Barclays Center (2 shows)
+- Madison Square Garden (1 shows)
 - Infosys Theater at Madison Square Garden (1 shows)
-- Florence Gould Theater at L'Alliance New York (1 shows)
-- The INKwell Harbor-Club Rooftop (1 shows)
-- Soho Live (1 shows)
-- Manhattan Center Hammerstein Ballroom (1 shows)
