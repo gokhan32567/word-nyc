@@ -13,9 +13,10 @@ If you add a service later (a crash reporter, an ad network, an account), revisi
 |---|---|---|---|---|
 | Identifiers → **Device ID** | OneSignal (push subscription ID and APNs token, only after the person turns on notifications) | **Yes** (it identifies the device) | **No** | App Functionality |
 | Usage Data → **Product Interaction** | OneSignal (sessions, notification opens, favorite-venue tags `fav_<venue>`), the Word NYC stats worker (daily totals of opens, ticket taps, sponsored views and taps, follows) and Cloudflare Web Analytics (page views) | **Yes** for OneSignal's part (it sits on the device's push subscription). The stats worker and Cloudflare parts are anonymous, but Apple asks per data type, so answer Yes. | **No** | App Functionality, Analytics |
+| User Content → **Other User Content** | The Word NYC stats worker ("For you" favorite artists and styles, with a random device ID that's also the OneSignal tag `wid`; only if the person picks any) | **Yes** (stored under that device ID) | **No** | App Functionality |
 | Location → **Coarse Location** | OneSignal (country and time zone, derived from the IP address) | **Yes** | **No** | App Functionality |
 
-Leave everything else unticked: no contact info, no precise location, no contacts, no user content, no
+Leave everything else unticked: no contact info, no precise location, no contacts, no other user content, no
 browsing history, no search history, no purchases, no financial info, no health data, no diagnostics, no
 sensitive info, no other data.
 

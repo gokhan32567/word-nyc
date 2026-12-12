@@ -3,6 +3,8 @@
    - WN.native(): calls the app's native code (push, share, in-app browser, offline copy)
    - WN.favs: favorite venues, kept on this device only (no account), mirrored to OneSignal tags so the
      noon push can mention them
+   - WN.fy: "For you" favorite artists and styles. Kept on this device and, so the noon push can include them,
+     sent to the stats worker under a random device ID (also the OneSignal tag "wid"). No account, no email.
    - WN.track(): cookie-free counts for sponsor reports. No IDs, no cookies, no IP stored: each event is
      just { metric, platform, key } and is added to a daily total by the stats worker (stats/worker.js).
 */
@@ -84,7 +86,7 @@
   function saveFavs(list) {
     ls(FAV_KEY, JSON.stringify(list));
     if (hasNative()) native('setFavorites', { json: JSON.stringify(list) }).catch(function () {});
-    syncTags();
+    if (fyActive()) fySync(); else syncTags();
     try { window.dispatchEvent(new CustomEvent('wn:favs', { detail: list })); } catch (_) {}
   }
   function toggleFav(slug, name) {
@@ -95,13 +97,17 @@
     track(on ? 'fav' : 'unfav', slug);
     return on;
   }
-  // OneSignal tags: fav_<slug> = "1" for the newest TAG_LIMIT favorites. Only the difference is sent.
+  // OneSignal tags: fav_<slug> = "1" for the newest TAG_LIMIT favorites, plus wid = <device ID> once "For you"
+  // favorites have reached the stats worker (6 tags, the free plan's limit). Only the difference is sent.
   function syncTags() {
-    var want = favList().slice(-TAG_LIMIT).map(function (f) { return 'fav_' + f.s; });
-    var had = lsJSON(TAGGED_KEY, []);
+    var want = {};
+    favList().slice(-TAG_LIMIT).forEach(function (f) { want['fav_' + f.s] = '1'; });
+    if (fyActive() && ls(FY_POSTED) ) want.wid = wid();
+    var had = lsJSON(TAGGED_KEY, {});
+    if (Array.isArray(had)) { var m = {}; had.forEach(function (k) { m[k] = '1'; }); had = m; }
     var add = {}, remove = [], nAdd = 0;
-    want.forEach(function (k) { if (had.indexOf(k) < 0) { add[k] = '1'; nAdd++; } });
-    had.forEach(function (k) { if (want.indexOf(k) < 0) remove.push(k); });
+    Object.keys(want).forEach(function (k) { if (had[k] !== want[k]) { add[k] = want[k]; nAdd++; } });
+    Object.keys(had).forEach(function (k) { if (!(k in want)) remove.push(k); });
     if (!nAdd && !remove.length) return;
     var done = function () { ls(TAGGED_KEY, JSON.stringify(want)); };
     if (hasNative()) {
@@ -116,6 +122,47 @@
       });
     } // pages without OneSignal leave the difference for the next visit to the map
   }
+  /* ---------- "For you": favorite artists and styles ---------- */
+  // Stored as { a: [artist names], g: [genres or styles] }. Matching is done by the map page and scraper/notify.py.
+  var FY_KEY = 'wn.fy', FY_POSTED = 'wn.fyPosted', WID_KEY = 'wn.wid';
+  function wid() {
+    var id = ls(WID_KEY);
+    if (!id || !/^[a-z0-9]{16,32}$/.test(id)) {
+      id = '';
+      try {
+        var b = new Uint8Array(12); crypto.getRandomValues(b);
+        for (var i = 0; i < b.length; i++) id += ('0' + b[i].toString(36)).slice(-2);
+      } catch (_) { id = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 24); }
+      ls(WID_KEY, id);
+    }
+    return id;
+  }
+  function fyGet() {
+    var v = lsJSON(FY_KEY, {});
+    var clean = function (x) { return Array.isArray(x) ? x.filter(function (s) { return typeof s === 'string' && s.trim(); }) : []; };
+    return { a: clean(v.a), g: clean(v.g) };
+  }
+  function fyActive() { var f = fyGet(); return !!(f.a.length || f.g.length); }
+  // Sends this device's lists to the stats worker, then sets (or clears) the "wid" tag.
+  function fySync() {
+    var f = fyGet(), on = !!(f.a.length || f.g.length);
+    if (!STATS_URL || bot || (!on && !ls(FY_POSTED))) { syncTags(); return; }
+    var body = JSON.stringify({ w: wid(), a: f.a, g: f.g, v: favList().map(function (x) { return x.s; }) });
+    try {
+      fetch(STATS_URL + '/prefs', { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).then(function () {
+        ls(FY_POSTED, on ? nyDay() : null);
+        syncTags();
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  function fySet(f) {
+    ls(FY_KEY, JSON.stringify({ a: (f.a || []).slice(0, 40), g: (f.g || []).slice(0, 40) }));
+    fySync();
+    try { window.dispatchEvent(new CustomEvent('wn:fy', { detail: fyGet() })); } catch (_) {}
+  }
+  // Once a day, refresh the worker's copy (it forgets devices it hasn't heard from in a year).
+  function fyRefresh() { if (fyActive() && ls(FY_POSTED) !== nyDay()) fySync(); }
+
   // The app keeps a native copy, in case the web view's storage is ever cleared.
   function restoreFavs() {
     if (!hasNative() || favList().length) return Promise.resolve();
@@ -154,6 +201,7 @@
     inApp: inApp, hasNative: hasNative, native: native, onNative: onNative, statsUrl: STATS_URL,
     track: track, countOpen: countOpen, nyDay: nyDay, shareUrl: shareUrl, tap: tap,
     favs: { list: favList, has: isFav, toggle: toggleFav, sync: syncTags, restore: restoreFavs, limit: TAG_LIMIT },
+    fy: { get: fyGet, set: fySet, active: fyActive, refresh: fyRefresh },
     mountHearts: mountHearts, heartLabel: heartLabel,
   };
 

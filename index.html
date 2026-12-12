@@ -397,6 +397,25 @@
     .install-tip b { color: var(--gold); }
     .install-tip .tip-btn { flex: none; padding: 7px 12px; border-radius: 999px; border: 0; background: var(--gold); color: #0d1230; font: 600 13px inherit; cursor: pointer; }
     .install-tip .tip-x { flex: none; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 4px; }
+    /* ---------- For you ---------- */
+    .chip.fy { border-color: rgba(245, 197, 66, .55); color: var(--gold); }
+    .chip.fy[aria-pressed="true"] { background: var(--gold); color: #0d1230; border-color: var(--gold); }
+    .row .fy-star { color: var(--gold); font-size: 13px; }
+    .fy-sheet { overflow-y: auto; }
+    .fy-sheet h4 { margin: 4px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .fy-sheet .lead { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.4; }
+    .fy-add { display: flex; gap: 8px; }
+    .fy-add input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); color: var(--paper); font: 15px var(--text); }
+    .fy-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .fy-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 10px; border-radius: 999px; background: rgba(245, 197, 66, .14); color: var(--paper); font-size: 14px; }
+    .fy-tag button { border: 0; background: none; color: var(--muted); font-size: 17px; line-height: 1; cursor: pointer; padding: 0 4px; }
+    .fy-styles { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fy-styles .chip { font-size: 13px; }
+    .fy-genre { width: 100%; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+    .fy-empty { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+    .fy-note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .d-fy { margin-left: 8px; }
+
     /* ---------- Share modal ---------- */
     .modal {
       position: fixed; inset: 0; z-index: 2500; display: none; align-items: center; justify-content: center;
@@ -529,6 +548,33 @@
     </button>
     <div id="details-content"></div>
   </aside>
+
+  <div class="modal" id="fy-modal" role="dialog" aria-modal="true" aria-labelledby="fy-title">
+    <div class="sheet fy-sheet">
+      <div class="sheet-head">
+        <h3 id="fy-title">&#9733; For you</h3>
+        <button class="icon-btn" id="fy-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="lead">Pick artists, styles and venues. They're starred on the map, and the noon notification tells you when they play.</p>
+      <div>
+        <h4>Artists</h4>
+        <form class="fy-add" id="fy-form" autocomplete="off">
+          <input id="fy-artist" type="text" maxlength="60" placeholder="Artist or band name" aria-label="Add an artist" enterkeyhint="done">
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+        <div class="fy-tags" id="fy-artists"></div>
+      </div>
+      <div>
+        <h4>Styles</h4>
+        <div class="fy-styles" id="fy-styles"></div>
+      </div>
+      <div>
+        <h4>Venues</h4>
+        <div class="fy-tags" id="fy-venues"></div>
+      </div>
+      <p class="fy-note" id="fy-push-note"></p>
+    </div>
+  </div>
 
   <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
     <div class="sheet">
@@ -827,7 +873,23 @@
   // styles inside a genre (house, techno, drill...): a second row of chips once a genre is picked
   let selectedSubs = new Set();
   const subOf = (ev) => (ev.subgenre && squash(ev.subgenre) !== squash(ev.genre) && !/\//.test(ev.subgenre) ? ev.subgenre : '');
-  const passesGenre = (ev) => (!selectedGenres.size || selectedGenres.has(ev.genre)) &&
+  /* ---------- For you: favorite artists, styles and venues (same matching as scraper/notify.py) ---------- */
+  const FY_STYLES = {"Opera": [], "Ballet & Dance": [], "Avant-garde": [], "Classical": [], "Jazz": [], "Blues": [], "Gospel": [], "R&B & Soul": [], "Hip-Hop & Rap": ["Latin Trap & Rap", "Jersey Club", "Drill", "Trap", "Boom Bap", "Grime & UK Rap", "Cloud & Rage", "Conscious", "Old School", "Freestyle & Cypher", "Beats & Instrumental", "Underground", "R&B & Hip-Hop"], "Reggae & Caribbean": [], "Latin": [], "African": [], "Electronic & DJ": ["House & Techno", "Afro House", "Afrobeats & Amapiano", "Deep House", "Tech House", "Soulful House", "Acid House", "Melodic & Progressive House", "Ballroom & Jersey Club", "Disco & Nu-Disco", "Drum & Bass", "UK Garage & Bass", "Hard Techno", "Techno", "Trance", "EDM", "Ambient & Downtempo", "Reggaeton & Latin Club", "Hip-Hop & R&B Party", "Pop & Throwback Party", "House"], "Metal": [], "Punk & Hardcore": [], "Indie & Alternative": [], "Rock": [], "Country": [], "Folk & Americana": [], "Pop": [], "World": [], "Cabaret & Musicals": []};
+  let fyOnly = false;
+  const fyNorm = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+  const fyHay = new WeakMap();
+  function fyMatch(ev) {
+    const f = WN.fy.get();
+    if (WN.favs.has(venueSlug(ev.venue))) return 'venue';
+    if (f.g.length && (f.g.includes(ev.genre) || (ev.subgenre && f.g.includes(ev.subgenre)))) return 'style';
+    if (!f.a.length) return '';
+    let h = fyHay.get(ev);
+    if (h == null) { h = ` ${fyNorm([ev.title, ev.artist, (ev.performers || []).join(' ')].join(' '))} `; fyHay.set(ev, h); }
+    return f.a.some((a) => { const n = fyNorm(a); return n.length >= 3 && (n.includes(' ') || n.length >= 4) && h.includes(` ${n} `); }) ? 'artist' : '';
+  }
+  const fyAny = () => WN.fy.active() || WN.favs.list().length > 0;
+  const passesGenre = (ev) => (!fyOnly || fyMatch(ev)) && (!selectedGenres.size || selectedGenres.has(ev.genre)) &&
     (!selectedSubs.size || selectedSubs.has(subOf(ev))) && matchesQuery(ev);
 
   function renderSubChips() {
@@ -847,8 +909,13 @@
     const genres = [...counts.keys()].sort((a, b) => (a === 'Other') - (b === 'Other') || counts.get(b) - counts.get(a) || a.localeCompare(b));
     const box = $('genre-chips');
     box.hidden = genres.length < 2;
+    const nFy = fyAny() ? EVENTS.filter(fyMatch).length : 0;
+    if (!nFy) fyOnly = false;
+    box.hidden = false;
     box.innerHTML =
-      `<button class="chip" type="button" data-genre="" aria-pressed="${!selectedGenres.size}">All<span class="n">${EVENTS.length}</span></button>` +
+      `<button class="chip fy" type="button" data-fy="1" aria-pressed="${fyOnly}">&#9733; For you${fyAny() ? `<span class="n">${nFy}</span>` : ''}</button>` +
+      (fyOnly ? '<button class="chip" type="button" data-fy-edit="1">Edit</button>' : '') +
+      `<button class="chip" type="button" data-genre="" aria-pressed="${!selectedGenres.size && !fyOnly}">All<span class="n">${EVENTS.length}</span></button>` +
       genres.map((g) => `<button class="chip" type="button" data-genre="${esc(g)}" aria-pressed="${selectedGenres.has(g)}">${esc(g)}<span class="n">${counts.get(g)}</span></button>`).join('');
     renderSubChips();
   }
@@ -872,7 +939,16 @@
   $('genre-chips').addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
+    if (chip.dataset.fyEdit) { openFy(); return; }
+    if (chip.dataset.fy) {
+      // nothing picked, or nothing of yours tonight: open the picker; otherwise filter to your shows
+      if (!fyAny() || !EVENTS.some(fyMatch)) { openFy(); return; }
+      fyOnly = !fyOnly;
+      renderChips(); render(); fitAll(true);
+      return;
+    }
     const g = chip.dataset.genre;
+    fyOnly = false;
     if (!g) selectedGenres.clear();
     else if (selectedGenres.has(g)) selectedGenres.delete(g);
     else selectedGenres.add(g);
@@ -986,7 +1062,7 @@
           ${ev.performers.length ? `<span class="who">${esc(ev.performers.join(', '))}</span>` : ''}
           <span class="where">${esc(ev.venue)}</span>
         </span>
-        <span class="side">${ev.sponsored ? '<span class="tag">Sponsored</span>' : ''}${myPos && ev.lat != null ? `<span class="dist">${fmtDist(distMi(ev))}</span>` : ''}<span class="genre">${esc(subOf(ev) || ev.genre)}</span>${WN.favs.has(venueSlug(ev.venue)) ? '<span class="faved" aria-label="A venue you follow">&#9829;</span>' : ''}</span>
+        <span class="side">${fyAny() && fyMatch(ev) && fyMatch(ev) !== 'venue' ? '<span class="fy-star" aria-label="For you">&#9733;</span>' : ''}${ev.sponsored ? '<span class="tag">Sponsored</span>' : ''}${myPos && ev.lat != null ? `<span class="dist">${fmtDist(distMi(ev))}</span>` : ''}<span class="genre">${esc(subOf(ev) || ev.genre)}</span>${WN.favs.has(venueSlug(ev.venue)) ? '<span class="faved" aria-label="A venue you follow">&#9829;</span>' : ''}</span>
       </button>`;
   }
 
@@ -1123,6 +1199,7 @@
           ${ev.venueUrl ? `<a class="btn${tix ? '' : ' primary'}" id="d-venue" href="${esc(ev.venueUrl)}" target="_blank" rel="noopener">Venue page</a>` : ''}
           <a class="btn${tix || ev.venueUrl ? '' : ' primary'}" href="${esc(mapsUrl(ev))}" target="_blank" rel="noopener">Open in Maps</a>
           <button class="btn" type="button" id="d-share">Share</button>
+          <button class="btn" type="button" id="d-fy" data-title="${esc(ev.artist || ev.title)}">&#9733; Follow artist</button>
         </div>
         ${tix && tix.paid ? '<p class="d-note">Word NYC may earn a commission if you buy tickets through this link.</p>' : ''}
         <p class="d-note"><a href="venues/${venueSlug(ev.venue)}/">More about ${esc(ev.venue)}</a></p>
@@ -1130,6 +1207,7 @@
       </div>`;
     const img = box.querySelector('.d-img');
     if (img) img.addEventListener('error', () => img.remove());
+    $('d-fy').addEventListener('click', () => openFy(artistGuess($('d-fy').dataset.title)));
     $('d-share').addEventListener('click', () => {
       WN.track('share', 'show');
       shareLink({
@@ -1546,6 +1624,86 @@
     return new Promise((resolve, reject) =>
       c.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not export image'))), 'image/png'));
   }
+
+  /* =========================================================
+     For you picker
+     ========================================================= */
+  const fyModal = $('fy-modal');
+  let fyBackTo = null;
+  // "Herlin Riley Quintet" -> "Herlin Riley"; the person can still edit it before adding
+  const artistGuess = (t) => String(t || '').split(/\s+(?:[-–—:|]|feat\.?|ft\.?|with|w\/|presents)\s+/i)[0]
+    .replace(/\s+(quartet|quintet|sextet|septet|octet|trio|duo|band|big band|orchestra|ensemble|group|project|and friends|& friends)$/i, '')
+    .replace(/[,;].*$/, '').trim().slice(0, 60);
+  function renderFy() {
+    const f = WN.fy.get();
+    $('fy-artists').innerHTML = f.a.length ? f.a.map((a, i) =>
+      `<span class="fy-tag">${esc(a)}<button type="button" data-fy-del-a="${i}" aria-label="Remove ${esc(a)}">&times;</button></span>`).join('')
+      : '<p class="fy-empty">No artists yet.</p>';
+    const tonight = new Set(EVENTS.flatMap((e) => [e.genre, subOf(e)]).filter(Boolean));
+    $('fy-styles').innerHTML = Object.entries(FY_STYLES).map(([g, subs]) =>
+      `<button class="chip" type="button" data-fy-g="${esc(g)}" aria-pressed="${f.g.includes(g)}">${esc(g)}</button>` +
+      subs.filter((s) => f.g.includes(s) || tonight.has(s) || f.g.includes(g)).map((s) =>
+        `<button class="chip" type="button" data-fy-g="${esc(s)}" aria-pressed="${f.g.includes(s)}">${esc(s)}</button>`).join('')).join('');
+    const vs = WN.favs.list();
+    $('fy-venues').innerHTML = vs.length ? vs.map((v) =>
+      `<span class="fy-tag">&#9829; ${esc(v.n)}<button type="button" data-fy-del-v="${esc(v.s)}" data-name="${esc(v.n)}" aria-label="Unfollow ${esc(v.n)}">&times;</button></span>`).join('')
+      : '<p class="fy-empty">Tap &#9825; Follow on any show to add its venue.</p>';
+    const noonOff = !$('noon').hidden;
+    $('fy-push-note').innerHTML = noonOff
+      ? 'To hear when they play, <a href="#" id="fy-push-on" style="color:var(--gold)">turn on the noon notification</a>. One a day at most.'
+      : 'When they play, the noon notification says so. One a day at most.';
+  }
+  function openFy(prefill) {
+    fyBackTo = document.activeElement;
+    renderFy();
+    $('fy-artist').value = prefill || '';
+    fyModal.classList.add('open');
+    if (prefill) { $('fy-artist').focus(); $('fy-artist').select(); } else $('fy-close').focus();
+  }
+  function closeFy() {
+    fyModal.classList.remove('open');
+    renderChips(); render();
+    if (fyBackTo && fyBackTo.focus) try { fyBackTo.focus(); } catch (_) {}
+  }
+  $('fy-close').addEventListener('click', closeFy);
+  fyModal.addEventListener('click', (e) => { if (e.target === fyModal) closeFy(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fyModal.classList.contains('open')) closeFy(); });
+  $('fy-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('fy-artist').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!name) return;
+    const f = WN.fy.get();
+    if (fyNorm(name).length < 3) { toast('Type a bit more of the name.'); return; }
+    if (!f.a.some((a) => fyNorm(a) === fyNorm(name))) f.a.push(name);
+    WN.fy.set(f); WN.tap();
+    $('fy-artist').value = '';
+    renderFy();
+    toast(EVENTS.some((ev) => fyMatch(ev) === 'artist' && fyNorm(ev.title + ' ' + (ev.artist || '')).includes(fyNorm(name)))
+      ? `${name} plays tonight!` : `Added ${name}. We'll tell you when they play.`);
+  });
+  $('fy-artists').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fy-del-a]');
+    if (!b) return;
+    const f = WN.fy.get(); f.a.splice(Number(b.dataset.fyDelA), 1); WN.fy.set(f); renderFy();
+  });
+  $('fy-styles').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fy-g]');
+    if (!b) return;
+    const f = WN.fy.get(), g = b.dataset.fyG;
+    f.g = f.g.includes(g) ? f.g.filter((x) => x !== g) : f.g.concat(g);
+    WN.fy.set(f); WN.tap(); renderFy();
+  });
+  $('fy-venues').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fy-del-v]');
+    if (!b) return;
+    WN.favs.toggle(b.dataset.fyDelV, b.dataset.name); renderFy();
+  });
+  $('fy-push-note').addEventListener('click', (e) => {
+    if (e.target.id !== 'fy-push-on') return;
+    e.preventDefault(); $('noon-btn').click(); setTimeout(renderFy, 1500);
+  });
+  window.addEventListener('wn:favs', () => { renderChips(); render(); });
+  WN.fy.refresh();
 
   /* =========================================================
      Share flow

@@ -12,6 +12,11 @@ What goes out:
   notification: venues are taken in order and each variant excludes followers of the venues before it.
   Follower counts come from the stats worker, so only venues somebody follows get a variant.
 
+- For you: devices that picked favorite artists or styles (stats worker /prefs, OneSignal tag wid=<device ID>)
+  get their own version: "Herlin Riley plays tonight" and their matching shows, plus the same sponsored lead.
+  They're left out of the sends above, so it's still one notification per person per day. If the worker can't
+  be reached, nobody is left out and they get the normal message.
+
 Records the date and notification ids in push-log.json so it never goes out twice, and reports delivery and
 open counts of recent notifications to the stats worker (for the sponsor report).
 
@@ -41,7 +46,9 @@ SITE = "https://word-nyc.com"
 # Only placements sold as "Featured in the noon push" lead the notification. Set to False to let every
 # sponsored listing lead it.
 PUSH_NEEDS_TIER = True
-MAX_FAV_VARIANTS = 15   # extra sends per day for "your favorites" (OneSignal filters allow up to 200 entries)
+MAX_FAV_VARIANTS = 15
+MAX_FY_SENDS = 300      # personal "For you" sends per day; past that, people get the normal message
+FY_GROUP = 90           # devices per send (OneSignal allows 200 filter entries; each device takes 2 with OR)   # extra sends per day for "your favorites" (OneSignal filters allow up to 200 entries)
 BODY_MAX = 230
 
 
@@ -176,6 +183,96 @@ def fav_variants(events: list[dict], picked: list[dict], fans: dict[str, int]) -
     return [{"slug": s, "venue": first[s]["venue"], "event": first[s]} for s in order]
 
 
+# ---------------------------------------------------------------- For you (artists, styles, venues)
+
+def fold(s: str) -> str:
+    """Same as fyNorm() in index.html: ASCII, lower case, '&' as 'and', words separated by single spaces."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return re.sub(r"^the ", "", s)
+
+
+def artist_hit(name: str, e: dict) -> bool:
+    n = fold(name)
+    if len(n) < 3 or (" " not in n and len(n) < 4):  # "Joe" alone would match too much
+        return False
+    hay = " " + fold(" ".join([e.get("title") or "", e.get("artist") or "", " ".join(e.get("performers") or [])])) + " "
+    return f" {n} " in hay
+
+
+def prefs() -> list[dict] | None:
+    """[{w, a, g, v}] from the stats worker, or None if it can't be read."""
+    url, key = stats_url(), os.environ.get("STATS_KEY", "").strip()
+    if not url or not key:
+        return None
+    try:
+        req = urllib.request.Request(f"{url}/prefs?key={urllib.parse.quote(key)}", headers={"User-Agent": "word-nyc-notify"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode()).get("prefs", [])
+    except Exception as e:  # noqa: BLE001
+        print(f"Couldn't read For you favorites ({e}); everyone gets the normal message.")
+        return None
+
+
+def for_you(events: list[dict], p: dict, skip: set[str]) -> tuple[list[dict], str]:
+    """Tonight's shows for one device, best first, and the headline artist ('' if only styles/venues matched)."""
+    evening = [e for e in events if 12 * 60 <= minutes(e.get("time")) < 99999 and e["venue"] not in skip]
+    evening.sort(key=lambda e: (minutes(e.get("time")) < 17 * 60, minutes(e.get("time"))))  # evening shows first
+    out, seen, star = [], set(), ""
+    def add(e):
+        k = show_key(e)
+        if k not in seen:
+            seen.add(k); out.append(e)
+    for name in p.get("a", []):
+        for e in evening:
+            if artist_hit(name, e):
+                star = star or name.strip()
+                add(e)
+                break
+    favs = set(p.get("v", []))
+    for e in evening:
+        if slug(e["venue"]) in favs and len(out) < 3:
+            add(e); break
+    styles = set(p.get("g", []))
+    for e in evening:
+        if len(out) >= 3:
+            break
+        if e.get("genre") in styles or e.get("subgenre") in styles:
+            add(e)
+    return out[:3], star
+
+
+def fy_sends(events: list[dict], lead: dict | None, picks: list[dict], path: str, sponsor: str,
+             people: list[dict]) -> list[dict]:
+    """Personal sends, devices with identical messages grouped together."""
+    skip = {lead["venue"]} if lead else set()
+    groups: dict[tuple, list[str]] = {}
+    for p in people:
+        mine, star = for_you(events, p, skip)
+        if mine:
+            title = f"{star} plays tonight" if star else f"For you tonight: {len(mine)} show{'s' if len(mine) > 1 else ''}"
+            title = title if len(title) <= 60 else title[:59] + "…"
+            _, body = compose(len(events), lead, mine)
+            body = body.replace("Also tonight:", "For you:") if lead else "For you: " + body
+            go = path if lead else f"/?show={urllib.parse.quote(show_key(mine[0]))}&source=noon"
+        else:
+            title, body = compose(len(events), lead, picks)
+            go = path
+        groups.setdefault((title, body, go), []).append(p["w"])
+    sends = []
+    for (title, body, go), ws in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        for i in range(0, len(ws), FY_GROUP):
+            chunk, filters = ws[i:i + FY_GROUP], []
+            for j, w in enumerate(chunk):
+                if j:
+                    filters.append({"operator": "OR"})
+                filters.append({"field": "tag", "key": "wid", "relation": "=", "value": w})
+            sends.append({"kind": "fy", "fav": "", "title": title, "body": body, "path": go, "sponsor": sponsor,
+                          "audience": {"filters": filters}})
+    return sends
+
+
 # ---------------------------------------------------------------- OneSignal
 
 def api(method: str, path: str, api_key: str, body: dict | None = None) -> dict:
@@ -246,7 +343,7 @@ def report_stats(log: dict, api_key: str) -> None:
 
 # ---------------------------------------------------------------- main
 
-def plan(data: dict, venues: list[dict], today: str, fans: dict[str, int]) -> list[dict]:
+def plan(data: dict, venues: list[dict], today: str, fans: dict[str, int], people: list[dict] | None = None) -> list[dict]:
     """Every notification to send today: [{kind, title, body, path, audience, sponsor, fav}]."""
     events = data["events"]
     lead = sponsored_lead(events, today)
@@ -256,19 +353,22 @@ def plan(data: dict, venues: list[dict], today: str, fans: dict[str, int]) -> li
     sponsor = slug(lead["venue"]) if lead else ""
     variants = fav_variants(events, picks + ([lead] if lead else []), fans)
 
+    # Devices with For you favorites get their own sends; leave them out of the others (unless the worker was down)
+    fy = fy_sends(data["events"], lead, picks, path, sponsor, people or [])[:MAX_FY_SENDS] if people else []
+    fy_out = [tag("wid", "not_exists")] if fy else []
     sends = []
     for i, v in enumerate(variants):
         fav_line = f"Also tonight at your favorites: {line(v['event'], 34)}."
         title, body = compose(len(events), lead, picks, fav_line)
-        filters = [tag(f"fav_{v['slug']}", "exists")] + [tag(f"fav_{w['slug']}", "not_exists") for w in variants[:i]]
+        filters = [tag(f"fav_{v['slug']}", "exists")] + [tag(f"fav_{w['slug']}", "not_exists") for w in variants[:i]] + fy_out
         sends.append({"kind": "fav", "fav": v["slug"], "title": title, "body": body, "path": path, "sponsor": sponsor,
                       "audience": {"filters": filters}})
     title, body = compose(len(events), lead, picks)
-    audience = ({"filters": [tag(f"fav_{v['slug']}", "not_exists") for v in variants]} if variants
+    audience = ({"filters": [tag(f"fav_{v['slug']}", "not_exists") for v in variants] + fy_out} if variants or fy_out
                 else {"included_segments": ["Total Subscriptions"]})
     sends.insert(0, {"kind": "base", "fav": "", "title": title, "body": body, "path": path, "sponsor": sponsor,
                      "audience": audience})
-    return sends
+    return sends + fy
 
 
 def main() -> int:
@@ -276,6 +376,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="send even if today's already went out")
     ap.add_argument("--fans", help="dry runs: JSON of follower counts, e.g. '{\"smalls-jazz-club\": 3}'")
+    ap.add_argument("--prefs", help="dry runs: JSON list of For you favorites, e.g. '[{\"w\": \"abc...\", \"a\": [\"Herlin Riley\"]}]'")
     args = ap.parse_args()
 
     today = datetime.now(NY).date().isoformat()
@@ -293,9 +394,14 @@ def main() -> int:
     key = os.environ.get("ONESIGNAL_API_KEY", "").strip()
 
     fans = json.loads(args.fans) if args.fans else followers()
-    sends = plan(data, venues, today, fans)
+    people = json.loads(args.prefs) if args.prefs else prefs()
+    sends = plan(data, venues, today, fans, people)
+    if people is not None:
+        print(f"For you: {len(people)} device(s), {sum(s['kind'] == 'fy' for s in sends)} personal send(s)")
     for s in sends:
-        who = "everyone else" if s["kind"] == "base" and len(sends) > 1 else ("everyone" if s["kind"] == "base" else f"followers of {s['fav']}")
+        who = ("everyone else" if s["kind"] == "base" and len(sends) > 1 else "everyone" if s["kind"] == "base"
+               else f"For you ({sum(f.get('key') == 'wid' for f in s['audience']['filters'])} device(s))" if s["kind"] == "fy"
+               else f"followers of {s['fav']}")
         print(f"[{who}] {s['title']}\n  {s['body']}\n  opens {s['path']}")
     if args.dry_run:
         return 0

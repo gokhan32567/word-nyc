@@ -14,6 +14,10 @@ on:
         description: "Send again even if today's already went out"
         required: false
         default: "false"
+      dry_run:
+        description: "Only print today's messages (and self-test the For you favorites), send nothing"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -45,15 +49,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Dry run (prints the messages, sends nothing)
+        if: github.event.inputs.dry_run == 'true'
+        env:
+          STATS_KEY: ${{ secrets.STATS_KEY }}
+        run: |
+          W=https://wordnyc-stats.wordnyc.workers.dev
+          T=selftest$(date +%s)
+          curl -s -o /dev/null -w "save test favorites: %{http_code}\n" -X POST -H "Origin: https://word-nyc.com" \
+            --data "{\"w\":\"$T\",\"a\":[\"Selftest Artist\"],\"g\":[\"Jazz\"],\"v\":[]}" $W/prefs
+          python scraper/notify.py --dry-run | sed -n '1,40p'
+          curl -s -o /dev/null -w "delete test favorites: %{http_code}\n" -X POST -H "Origin: https://word-nyc.com" \
+            --data "{\"w\":\"$T\",\"a\":[],\"g\":[]}" $W/prefs
+
       - name: Send
-        if: steps.when.outputs.go == 'true'
+        if: steps.when.outputs.go == 'true' && github.event.inputs.dry_run != 'true'
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           STATS_KEY: ${{ secrets.STATS_KEY }}   # optional: follower counts for "your favorites" + push stats for sponsor reports
         run: python scraper/notify.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
 
       - name: Record it
-        if: steps.when.outputs.go == 'true'
+        if: steps.when.outputs.go == 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
