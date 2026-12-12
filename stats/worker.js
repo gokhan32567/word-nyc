@@ -8,6 +8,8 @@
 //   GET  /followers?key=     current followers per venue (used by scraper/notify.py)
 //   POST /push               noon-push delivery/open counts (from scraper/notify.py; Bearer STATS_KEY)
 //   GET  /report.json?key=&month=YYYY-MM   the monthly summary shown by /app-stats.html
+//   POST /prefs              "For you" favorites of one device { w, a, g, v } (from wn.js; text/plain); empty lists delete it
+//   GET  /prefs?key=         every device's "For you" favorites (used by scraper/notify.py)
 
 const SITE_ORIGINS = ['https://word-nyc.com', 'https://www.word-nyc.com'];
 const VENUE_METRICS = new Set(['tix', 'stix', 'spv', 'spt', 'fav', 'unfav', 'vpage']);
@@ -69,6 +71,46 @@ async function countEvent(request, env) {
   }
   await env.DB.batch(stmts);
   return new Response(null, { status: 204, headers: cors(request) });
+}
+
+const WID = /^[a-z0-9]{16,32}$/;
+function cleanList(x, max, len, re) {
+  if (!Array.isArray(x)) return [];
+  const out = [];
+  for (const s of x) {
+    const v = String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, len);
+    if (v && (!re || re.test(v)) && !out.includes(v)) out.push(v);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+async function savePrefs(request, env) {
+  const origin = request.headers.get('Origin');
+  if (origin && !SITE_ORIGINS.includes(origin)) return new Response(null, { status: 403 });
+  const text = await request.text();
+  if (text.length > 8000) return new Response(null, { status: 413 });
+  let e;
+  try { e = JSON.parse(text); } catch { return new Response(null, { status: 400 }); }
+  const w = String(e.w || '');
+  if (!WID.test(w)) return new Response(null, { status: 400 });
+  const a = cleanList(e.a, 40, 60), g = cleanList(e.g, 40, 40), v = cleanList(e.v, 60, 80, SLUG);
+  if (!a.length && !g.length) {
+    await env.DB.prepare('DELETE FROM prefs WHERE w = ?1').bind(w).run();
+  } else {
+    await env.DB.prepare(
+      `INSERT INTO prefs (w, a, g, v, updated) VALUES (?1, ?2, ?3, ?4, ?5)
+       ON CONFLICT (w) DO UPDATE SET a = ?2, g = ?3, v = ?4, updated = ?5`)
+      .bind(w, JSON.stringify(a), JSON.stringify(g), JSON.stringify(v), new Date().toISOString()).run();
+  }
+  return new Response(null, { status: 204, headers: cors(request) });
+}
+
+async function listPrefs(request, env) {
+  const since = new Date(Date.now() - 400 * 86400e3).toISOString();
+  const { results } = await env.DB.prepare('SELECT w, a, g, v FROM prefs WHERE updated >= ?1 LIMIT 20000').bind(since).all();
+  const parse = (s) => { try { return JSON.parse(s); } catch { return []; } };
+  return json({ prefs: (results || []).map((r) => ({ w: r.w, a: parse(r.a), g: parse(r.g), v: parse(r.v) })) }, request);
 }
 
 async function savePushes(request, env) {
@@ -165,6 +207,11 @@ export default {
       if (url.pathname === '/followers' && request.method === 'GET') {
         if (!authorized(request, env, url)) return json({ error: 'key' }, request, 401);
         return json({ followers: await followers(env) }, request);
+      }
+      if (url.pathname === '/prefs' && request.method === 'POST') return await savePrefs(request, env);
+      if (url.pathname === '/prefs' && request.method === 'GET') {
+        if (!authorized(request, env, url)) return json({ error: 'key' }, request, 401);
+        return await listPrefs(request, env);
       }
       if (url.pathname === '/push' && request.method === 'POST') {
         if (!authorized(request, env, url)) return json({ error: 'key' }, request, 401);

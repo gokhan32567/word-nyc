@@ -1,4 +1,4 @@
--- Word NYC stats (Cloudflare D1). Only daily totals: no IDs, no IP addresses, nothing per person.
+-- Word NYC stats (Cloudflare D1). Daily totals with no IDs or IP addresses, plus the opt-in "For you" table below.
 -- Safe to run again: every statement is idempotent.
 
 -- Daily totals. metric: open, tix, stix, spv, spt, fav, unfav, share (see stats/worker.js)
@@ -33,3 +33,14 @@ CREATE TABLE IF NOT EXISTS pushes (
   updated TEXT
 );
 CREATE INDEX IF NOT EXISTS pushes_day ON pushes(day);
+
+-- "For you" alerts (opt-in). One row per device that picked favorite artists or styles: w is a random ID the
+-- device made up (also set as its OneSignal tag "wid", so the noon push can reach it), a/g/v are JSON lists of
+-- artists, styles and followed venue slugs. No name, email, phone number or IP. Deleted when the list is emptied.
+CREATE TABLE IF NOT EXISTS prefs (
+  w TEXT PRIMARY KEY,
+  a TEXT NOT NULL DEFAULT '[]',
+  g TEXT NOT NULL DEFAULT '[]',
+  v TEXT NOT NULL DEFAULT '[]',
+  updated TEXT NOT NULL
+);
