@@ -301,6 +301,7 @@ def payload(title: str, body: str, path: str, audience: dict) -> dict:
         "data": {"path": path},                 # iPhone app: handled in the app (no browser hop)
         "chrome_web_icon": f"{SITE}/icons/icon-192.png",
         "ttl": 6 * 3600,
+        "ios_badgeType": "Increase", "ios_badgeCount": 1,  # number on the app icon; OneSignal clears it when the app opens
     }
 
 
