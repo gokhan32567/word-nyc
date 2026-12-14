@@ -1,13 +1,13 @@
-# Coverage audit, 2026-12-01 to 2026-12-07
+# Coverage audit, 2026-12-08 to 2026-12-14
 
-Total shows: 1191 over 7 days, at 176 venues.
+Total shows: 1235 over 7 days, at 179 venues.
 
 ## Nightly venues with empty days
-- Smoke Jazz Club: 2026-12-01, 2026-12-07
-- The Iridium: 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-05, 2026-12-06
-- Bar LunÀtico: 2026-12-05
-- Zinc Bar: 2026-12-06
-- Village Vanguard: 2026-12-07
+- Smoke Jazz Club: 2026-12-08, 2026-12-11, 2026-12-14
+- The Iridium: 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14
+- Village Vanguard: 2026-12-09, 2026-12-10, 2026-12-14
+- Zinc Bar: 2026-12-09, 2026-12-11
+- Arthur's Tavern: 2026-12-11
 
 ## Our venues with no shows all week
 - 503 Social Club
@@ -16,62 +16,62 @@ Total shows: 1191 over 7 days, at 176 venues.
 - Apollo Theater
 - Areté Venue & Gallery
 - Arlene's Grocery
-- Baryshnikov Arts
+- BRIC House
 - Bembe
 - Bronx Opera
-- Brooklyn Conservatory of Music
-- Cathedral of St. John the Divine
+- Carro Café
 - Chelsea Table + Stage
-- Christ & St. Stephen's Church
 - Church of Saint Mary the Virgin
 - Church of St. Ignatius Loyola
-- Church of St. Luke in the Fields
 - Church of the Ascension
 - Club Bonafide
-- Danspace Project
 - Downtown Music Gallery
-- Flushing Town Hall
+- Fifth Avenue Presbyterian Church
 - Forest Hills Stadium
+- Gibney
 - Ginny's Supper Club
+- Good Room
+- Greenwich House Music School
 - Harlem Stage
 - Holy Trinity Lutheran Church
 - Hostos Center for the Arts & Culture
+- ISSUE Project Room
+- Jazz at Lincoln Center
 - Joe's Pub
+- Kings Theatre
+- Kupferberg Center for the Arts
 - La MaMa
 - La Tóxica
-- Lehman Center for the Performing Arts
+- Lincoln Center
 - Manhattan School of Music
 - Mannes School of Music
 - Mehanata Bulgarian Bar
 - Merkin Hall
+- Miller Theatre
+- Music Hall of Williamsburg
 - National Jazz Museum in Harlem
-- Nublu Classic
 - OPERA America National Opera Center
 - Our Wicked Lady
 - Paddy Reilly's Music Bar
 - Park Avenue Armory
+- Pioneer Works
 - Pregones/PRTT
 - Prospect Park Bandshell
+- Queens Theatre
 - Regina Opera
 - Rockwood Music Hall
 - Saint Peter's Church
-- Sheen Center
 - Skinny Dennis
 - Soapbox Gallery
 - St. Ann & the Holy Trinity
-- St. Bartholomew's Church
 - St. Patrick's Cathedral
 - Sunnyvale
-- Superior Ingredients
 - TV Eye
 - Tenri Cultural Institute
-- The Bell House
-- The Cutting Room
 - The Flatiron Room
+- The Iridium
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
-- The Pocket Jazz Club
-- The Rum House
 - The Shed
 - Trinity Church Wall Street
 - White Eagle Hall
@@ -81,11 +81,14 @@ Total shows: 1191 over 7 days, at 176 venues.
 - Americas Society
 - Arlene's Grocery
 - Berlin
+- Bill's Place
 - Brooklyn Bowl
 - Brooklyn Paramount
+- City Winery
 - Club Bonafide
 - Downtown Music Gallery
 - Gramercy Theatre
+- Greenwich House Music School
 - Irving Plaza
 - Joe's Pub
 - Lucille's Harlem
@@ -109,10 +112,13 @@ Total shows: 1191 over 7 days, at 176 venues.
 - Works & Process at the Guggenheim
 
 ## Venues with shows (Ticketmaster/submissions) not on our list
-- Night Club 101 (10 shows)
-- Booth Theatre (6 shows)
+- Night Club 101 (13 shows)
 - BrownstoneJAZZ (4 shows)
-- Manhattan Center Hammerstein Ballroom (2 shows)
-- Madison Square Garden (1 shows)
-- Loew's Jersey Theatre (1 shows)
+- Loew's Jersey Theatre (3 shows)
+- Palladium Times Square  (2 shows)
+- Madison Square Garden (2 shows)
+- Booth Theatre (1 shows)
 - Barclays Center (1 shows)
+- Colden Auditorium at Kupferberg Center for the Arts (1 shows)
+- Manhattan Center Hammerstein Ballroom (1 shows)
+- Lincoln Center - Vivian Beaumont (1 shows)
