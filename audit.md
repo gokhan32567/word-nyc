@@ -1,12 +1,12 @@
-# Coverage audit, 2026-12-08 to 2026-12-14
+# Coverage audit, 2026-12-09 to 2026-12-15
 
-Total shows: 1235 over 7 days, at 179 venues.
+Total shows: 1225 over 7 days, at 180 venues.
 
 ## Nightly venues with empty days
-- Smoke Jazz Club: 2026-12-08, 2026-12-11, 2026-12-14
-- The Iridium: 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14
 - Village Vanguard: 2026-12-09, 2026-12-10, 2026-12-14
+- The Iridium: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14
 - Zinc Bar: 2026-12-09, 2026-12-11
+- Smoke Jazz Club: 2026-12-11, 2026-12-14, 2026-12-15
 - Arthur's Tavern: 2026-12-11
 
 ## Our venues with no shows all week
@@ -36,7 +36,6 @@ Total shows: 1235 over 7 days, at 179 venues.
 - Holy Trinity Lutheran Church
 - Hostos Center for the Arts & Culture
 - ISSUE Project Room
-- Jazz at Lincoln Center
 - Joe's Pub
 - Kings Theatre
 - Kupferberg Center for the Arts
@@ -64,12 +63,12 @@ Total shows: 1235 over 7 days, at 179 venues.
 - Skinny Dennis
 - Soapbox Gallery
 - St. Ann & the Holy Trinity
+- St. Bartholomew's Church
 - St. Patrick's Cathedral
 - Sunnyvale
 - TV Eye
 - Tenri Cultural Institute
 - The Flatiron Room
-- The Iridium
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
 - The Shed
@@ -112,9 +111,9 @@ Total shows: 1235 over 7 days, at 179 venues.
 - Works & Process at the Guggenheim
 
 ## Venues with shows (Ticketmaster/submissions) not on our list
-- Night Club 101 (13 shows)
+- Night Club 101 (12 shows)
 - BrownstoneJAZZ (4 shows)
-- Loew's Jersey Theatre (3 shows)
+- Loew's Jersey Theatre (2 shows)
 - Palladium Times Square  (2 shows)
 - Madison Square Garden (2 shows)
 - Booth Theatre (1 shows)
