@@ -1,13 +1,13 @@
-# Coverage audit, 2026-12-09 to 2026-12-15
+# Coverage audit, 2026-12-15 to 2026-12-21
 
-Total shows: 1225 over 7 days, at 180 venues.
+Total shows: 1160 over 7 days, at 172 venues.
 
 ## Nightly venues with empty days
-- Village Vanguard: 2026-12-09, 2026-12-10, 2026-12-14
-- The Iridium: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-13, 2026-12-14
-- Zinc Bar: 2026-12-09, 2026-12-11
-- Smoke Jazz Club: 2026-12-11, 2026-12-14, 2026-12-15
-- Arthur's Tavern: 2026-12-11
+- Smoke Jazz Club: 2026-12-15, 2026-12-16, 2026-12-18, 2026-12-21
+- The Iridium: 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21
+- Zinc Bar: 2026-12-16, 2026-12-18, 2026-12-21
+- Arthur's Tavern: 2026-12-16, 2026-12-18, 2026-12-21
+- Village Vanguard: 2026-12-21
 
 ## Our venues with no shows all week
 - 503 Social Club
@@ -16,39 +16,42 @@ Total shows: 1225 over 7 days, at 180 venues.
 - Apollo Theater
 - Areté Venue & Gallery
 - Arlene's Grocery
+- Austrian Cultural Forum
 - BRIC House
+- Basement
 - Bembe
 - Bronx Opera
-- Carro Café
+- Brooklyn Conservatory of Music
 - Chelsea Table + Stage
 - Church of Saint Mary the Virgin
 - Church of St. Ignatius Loyola
+- Church of St. Luke in the Fields
 - Church of the Ascension
 - Club Bonafide
 - Downtown Music Gallery
-- Fifth Avenue Presbyterian Church
+- Flushing Town Hall
 - Forest Hills Stadium
 - Gibney
 - Ginny's Supper Club
 - Good Room
+- Gramercy Theatre
 - Greenwich House Music School
 - Harlem Stage
 - Holy Trinity Lutheran Church
 - Hostos Center for the Arts & Culture
-- ISSUE Project Room
 - Joe's Pub
-- Kings Theatre
-- Kupferberg Center for the Arts
 - La MaMa
 - La Tóxica
-- Lincoln Center
+- Le Bain
+- Lehman Center for the Performing Arts
 - Manhattan School of Music
 - Mannes School of Music
 - Mehanata Bulgarian Bar
 - Merkin Hall
 - Miller Theatre
+- Monty Hall
 - Music Hall of Williamsburg
-- National Jazz Museum in Harlem
+- Nowadays
 - OPERA America National Opera Center
 - Our Wicked Lady
 - Paddy Reilly's Music Bar
@@ -56,50 +59,63 @@ Total shows: 1225 over 7 days, at 180 venues.
 - Pioneer Works
 - Pregones/PRTT
 - Prospect Park Bandshell
-- Queens Theatre
 - Regina Opera
 - Rockwood Music Hall
-- Saint Peter's Church
+- Scandinavia House
 - Skinny Dennis
 - Soapbox Gallery
 - St. Ann & the Holy Trinity
-- St. Bartholomew's Church
 - St. Patrick's Cathedral
 - Sunnyvale
+- Symphony Space
 - TV Eye
 - Tenri Cultural Institute
+- Terminal 5
+- The Back Room
 - The Flatiron Room
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
 - The Shed
+- The Stone
 - Trinity Church Wall Street
+- United Palace
 - White Eagle Hall
 
 ## Venues that block us or failed most days
 - 92NY
 - Americas Society
 - Arlene's Grocery
+- Arthur's Tavern
 - Berlin
 - Bill's Place
+- Bronx Opera
 - Brooklyn Bowl
+- Brooklyn Conservatory of Music
 - Brooklyn Paramount
+- Church of St. Ignatius Loyola
 - City Winery
 - Club Bonafide
+- Don't Tell Mama
 - Downtown Music Gallery
+- Drom
 - Gramercy Theatre
-- Greenwich House Music School
 - Irving Plaza
 - Joe's Pub
 - Lucille's Harlem
 - Manhattan School of Music
 - Mannes School of Music
 - Marjorie Eliot's Parlor Jazz
+- Merkin Hall
 - National Jazz Museum in Harlem
 - New York City Center
 - Nowadays
 - Park Avenue Armory
+- Public Records
 - Rockwood Music Hall
+- Sid Gold's Request Room
+- Sistas' Place
 - Skinny Dennis
+- Smoke Jazz Club
 - St. Patrick's Cathedral
 - TV Eye
 - The Bell House
@@ -107,17 +123,16 @@ Total shows: 1225 over 7 days, at 180 venues.
 - The Juilliard School
 - The Metropolitan Museum of Art
 - The Morgan Library & Museum
+- United Palace
 - Warsaw
 - Works & Process at the Guggenheim
 
 ## Venues with shows (Ticketmaster/submissions) not on our list
-- Night Club 101 (12 shows)
+- Night Club 101 (8 shows)
 - BrownstoneJAZZ (4 shows)
-- Loew's Jersey Theatre (2 shows)
-- Palladium Times Square  (2 shows)
 - Madison Square Garden (2 shows)
-- Booth Theatre (1 shows)
-- Barclays Center (1 shows)
-- Colden Auditorium at Kupferberg Center for the Arts (1 shows)
-- Manhattan Center Hammerstein Ballroom (1 shows)
-- Lincoln Center - Vivian Beaumont (1 shows)
+- Barclays Center (2 shows)
+- Loew's Jersey Theatre (2 shows)
+- Florence Gould Theater at L'Alliance New York (1 shows)
+- Palladium Times Square  (1 shows)
+- B Scene (1 shows)
