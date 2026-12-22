@@ -454,6 +454,17 @@ def main() -> int:
         import browse
         log(f"  reading {len(placed)} venue pages in the browser…")
         snaps = browse.snapshot_all(placed, night)
+        # Bot-check pages are often temporary: ask those sites once more, a few minutes later and more slowly.
+        # (We never try to get around the check itself.)
+        blocked = [v for v in placed if getattr(snaps.get(v["name"]), "blocked", False)]
+        if blocked and not args.only.strip():
+            import time
+            log(f"  {len(blocked)} venue page(s) showed a bot check; asking again in 3 minutes…")
+            time.sleep(180)
+            again = browse.snapshot_all(blocked, night, concurrency=2)
+            back = [n for n, s in again.items() if not s.blocked and not s.error]
+            snaps.update({n: again[n] for n in back})
+            log(f"  {len(back)} of them answered the second time: {', '.join(back) or 'none'}")
         results: list[tuple[list[dict], dict]] = []
         with ThreadPoolExecutor(max_workers=3) as pool:
             results = list(pool.map(lambda v: safe_read(v, snaps.get(v["name"]), night, ai_key, eb_token), placed))
@@ -461,6 +472,8 @@ def main() -> int:
             if "venue closed tonight" in (row.get("detail") or ""):
                 found = []
             reg = v.get("regular")  # e.g. Cellar Dog: "Jazz at 7pm every night", with no names posted
+            if not reg and row["status"] in ("blocked", "error"):
+                reg = v.get("fallback")  # e.g. Arthur's Tavern: music every night, shown when its site can't be read
             if reg and not found and "closed tonight" not in (row.get("detail") or "") and night.weekday() in reg.get("days", range(7)):
                 found = [{"title": reg["title"], "performers": [], "venue": v["name"], "address": v.get("address"),
                           "lat": v["lat"], "lng": v["lng"], "date": night.isoformat(), "time": reg["time"], "end": None,
