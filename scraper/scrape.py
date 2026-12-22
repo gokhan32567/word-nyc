@@ -474,9 +474,13 @@ def main() -> int:
             reg = v.get("regular")  # e.g. Cellar Dog: "Jazz at 7pm every night", with no names posted
             if not reg and row["status"] in ("blocked", "error"):
                 reg = v.get("fallback")  # e.g. Arthur's Tavern: music every night, shown when its site can't be read
+                if not reg and v.get("nightly"):  # any every-night venue: point people to its own calendar
+                    reg = {"title": "Live music tonight", "time": None,
+                           "description": f"{v['name']} has live music most nights, but its calendar couldn't be read "
+                                          "this morning. Tap through for tonight's lineup and times."}
             if reg and not found and "closed tonight" not in (row.get("detail") or "") and night.weekday() in reg.get("days", range(7)):
                 found = [{"title": reg["title"], "performers": [], "venue": v["name"], "address": v.get("address"),
-                          "lat": v["lat"], "lng": v["lng"], "date": night.isoformat(), "time": reg["time"], "end": None,
+                          "lat": v["lat"], "lng": v["lng"], "date": night.isoformat(), "time": reg.get("time"), "end": None,
                           "url": v["url"], "genre": v.get("genre", "Other"), "subgenre": None, "price": None,
                           "program": [], "description": reg.get("description"), "image": None,
                           "source": "venue-regular", "listing_url": v["url"]}]
