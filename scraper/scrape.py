@@ -475,7 +475,7 @@ def main() -> int:
             if not reg and row["status"] in ("blocked", "error"):
                 reg = v.get("fallback")  # e.g. Arthur's Tavern: music every night, shown when its site can't be read
                 if not reg and v.get("nightly"):  # any every-night venue: point people to its own calendar
-                    reg = {"title": "Live music tonight", "time": None,
+                    reg = {"title": "Live music tonight", "time": None, "time_note": "check venue",
                            "description": f"{v['name']} has live music most nights, but its calendar couldn't be read "
                                           "this morning. Tap through for tonight's lineup and times."}
             if reg and not found and "closed tonight" not in (row.get("detail") or "") and night.weekday() in reg.get("days", range(7)):
@@ -484,6 +484,8 @@ def main() -> int:
                           "url": v["url"], "genre": v.get("genre", "Other"), "subgenre": None, "price": None,
                           "program": [], "description": reg.get("description"), "image": None,
                           "source": "venue-regular", "listing_url": v["url"]}]
+                if reg.get("time_note"):
+                    found[0]["time_note"] = reg["time_note"]
                 link = current_link(snaps.get(v["name"]), reg.get("link_pattern"), night)
                 if link:  # e.g. Jazz Club at Aman: the month's programme PDF
                     found[0]["url"] = found[0]["listing_url"] = link

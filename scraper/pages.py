@@ -204,7 +204,7 @@ def fill_home(out_root: Path, events: list[dict], when: str) -> None:
     for e in events:
         who = ", ".join((e.get("performers") or [])[:3])
         sub = " · ".join(x for x in (e["venue"], e.get("genre") if e.get("genre") != "Other" else "", e.get("price") or "") if x)
-        rows.append(f'<a class="static-show" href="/venues/{slug(e["venue"])}/"><b>{esc(e.get("time") or "Tonight")}</b>'
+        rows.append(f'<a class="static-show" href="/venues/{slug(e["venue"])}/"><b>{esc(e.get("time") or ("Check venue" if e.get("time_note") else "Tonight"))}</b>'
                     f'{esc(e["title"])}{" — " + esc(who) if who and who.lower() != e["title"].lower() else ""}'
                     f'<span>{esc(sub)}</span></a>')
     h = h[:h.index(start) + len(start)] + "".join(rows) + h[h.index(end):]

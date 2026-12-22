@@ -752,7 +752,8 @@
           lat: +e.lat, lng: +e.lng,
           date: /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? e.date : null,
           start, end, endKnown: start != null && endParsed != null,
-          timeLabel: start == null ? 'Time TBA' : formatClock(start),
+          timeLabel: start == null ? (e.time_note ? 'Check the venue for times' : 'Time TBA') : formatClock(start),
+          timeNote: start == null && !!e.time_note,
           genre: String(e.genre || 'Other').trim() || 'Other',
           subgenre: String(e.subgenre || '').trim(),
           price: String(e.price || '').trim(),
@@ -1052,7 +1053,7 @@
   const prio = (r) => (r.ev.sponsored && r.st.key !== 'ended' ? -1 : r.st.rank);
 
   function rowHtml(ev, st) {
-    const t = ev.start == null ? { hm: 'TBA', ap: '' } : clockParts(ev.start);
+    const t = ev.start == null ? (ev.timeNote ? { hm: 'Check', ap: 'venue' } : { hm: 'TBA', ap: '' }) : clockParts(ev.start);
     return `
       <button class="row is-${st.key}${ev.sponsored ? ' is-sponsored' : ''}${ev.id === selectedId ? ' is-selected' : ''}" type="button" data-id="${esc(ev.id)}">
         ${ev.sponsored && st.key !== 'ended' ? '<span class="pick"><span class="star">&#9733;</span> Pick of the day</span>' : ''}
@@ -1591,7 +1592,7 @@
     const maxRows = 6, rowH = 92, top = 1230;
     list.slice(0, maxRows).forEach(({ ev, st }, i) => {
       const y = top + i * rowH;
-      const t = ev.start == null ? { hm: 'TBA', ap: '' } : clockParts(ev.start);
+      const t = ev.start == null ? (ev.timeNote ? { hm: 'Check', ap: 'venue' } : { hm: 'TBA', ap: '' }) : clockParts(ev.start);
       const lit = st.key === 'live';
       x.fillStyle = lit ? '#ffc24b' : '#f3eee4';
       x.font = `800 58px ${DISPLAY_FONT}`;
