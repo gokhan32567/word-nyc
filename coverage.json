@@ -1,32 +1,35 @@
 {
- "date": "2026-12-23",
- "generated": "2026-12-23T05:44:53-05:00",
+ "date": "2026-12-24",
+ "generated": "2026-12-24T05:42:27-05:00",
  "totals": {
-  "venues": 239,
-  "shows": 137,
-  "ok": 63,
-  "none-tonight": 140,
-  "blocked": 30,
-  "error": 3,
+  "venues": 238,
+  "shows": 100,
+  "ok": 48,
+  "none-tonight": 164,
+  "blocked": 21,
+  "error": 2,
   "robots": 1,
   "no-location": 0,
   "skipped": 2
  },
  "shows_by_source": {
-  "venue-ai": 107,
-  "ticketmaster": 30,
-  "venue-data": 17,
-  "venue-regular": 3,
-  "newsletter": 2
+  "venue-data": 15,
+  "venue-ai": 76,
+  "ticketmaster": 23,
+  "venue-regular": 7,
+  "newsletter": 1
  },
  "ai": {
   "nightly_missing": [
-   "The Iridium"
+   "The Iridium",
+   "Zinc Bar",
+   "Bar LunÀtico",
+   "Dizzy's Club"
   ],
-  "calls": 190,
-  "input_tokens": 1995386,
-  "output_tokens": 59618,
-  "cost_usd": 0.2293
+  "calls": 200,
+  "input_tokens": 2066006,
+  "output_tokens": 52440,
+  "cost_usd": 0.2328
  },
  "venues": [
   {
@@ -36,48 +39,56 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar; dropped 1× time quote not found on page; event page gave no time (none-tonight)",
+   "detail": "calendar; dropped 1× not a public performance",
    "tokens": [
-    12955,
-    638
+    12802,
+    441
    ],
    "examples": [
     {
-     "title": "MARK MCKAY BAND",
+     "title": "OPEN FOR CHRISTMAS EVE!",
      "start_time": "",
-     "date_evidence": "Wednesday December 23rd",
+     "date_evidence": "Thursday December 24th",
      "time_evidence": "",
-     "why": "time quote not found on page"
+     "why": "not a public performance"
     }
    ]
   },
   {
    "name": "181 Cabrini",
    "url": "https://jazzwahi.org/",
-   "read_url": "https://www.jazzwahi.org/events",
+   "read_url": "https://www.jazzwahi.org/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    22939,
-    128
+    10904,
+    64
    ],
    "examples": []
   },
   {
    "name": "3 Dollar Bill",
    "url": "https://www.3dollarbillbk.com/",
-   "read_url": "https://www.3dollarbillbk.com/",
+   "read_url": "https://www.3dollarbillbk.com/rsvp",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar; dropped 1× start time not in time quote; event page gave no time (none-tonight)",
    "tokens": [
-    4262,
-    68
+    23301,
+    569
    ],
-   "examples": []
+   "examples": [
+    {
+     "title": "NOCHE BUENA",
+     "start_time": "9:00 PM",
+     "date_evidence": "Thu, Dec 24, 2026",
+     "time_evidence": "Thu, Dec 24, 20269:00 PM",
+     "why": "start time not in time quote"
+    }
+   ]
   },
   {
    "name": "503 Social Club",
@@ -88,7 +99,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5881,
+    6355,
     64
    ],
    "examples": []
@@ -103,13 +114,32 @@
    "detail": "HTTP 200"
   },
   {
+   "name": "Alphaville",
+   "url": "https://www.alphavillebk.com/",
+   "read_url": "https://www.alphavillebk.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    6247,
+    64
+   ],
+   "examples": []
+  },
+  {
    "name": "Americas Society",
    "url": "https://www.as-coa.org/",
    "read_url": "https://www.as-coa.org/",
-   "method": null,
-   "status": "blocked",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "not_a_calendar",
+   "tokens": [
+    9670,
+    68
+   ],
+   "examples": []
   },
   {
    "name": "Apollo Theater",
@@ -120,7 +150,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    10153,
+    10152,
     128
    ],
    "examples": []
@@ -128,14 +158,14 @@
   {
    "name": "Areté Venue & Gallery",
    "url": "https://www.aretevenue.com/",
-   "read_url": "https://www.aretevenue.com/",
+   "read_url": "https://www.aretevenue.com/calendar",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    16380,
-    128
+    22228,
+    132
    ],
    "examples": []
   },
@@ -157,7 +187,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    4661,
+    4660,
     64
    ],
    "examples": []
@@ -171,8 +201,22 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6786,
+    6785,
     132
+   ],
+   "examples": []
+  },
+  {
+   "name": "Bar Bayeux",
+   "url": "https://www.barbayeux.com/",
+   "read_url": "https://www.barbayeux.com/jazz",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    8114,
+    128
    ],
    "examples": []
   },
@@ -185,8 +229,22 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    4817,
+    4869,
     64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Bar LunÀtico",
+   "url": "https://www.barlunatico.com/",
+   "read_url": "https://www.barlunatico.com/music",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    23928,
+    128
    ],
    "examples": []
   },
@@ -199,8 +257,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7798,
-    132
+    7797,
+    128
    ],
    "examples": []
   },
@@ -213,7 +271,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    10780,
+    10779,
     128
    ],
    "examples": []
@@ -227,7 +285,7 @@
    "shows": 0,
    "detail": "single_event",
    "tokens": [
-    5298,
+    5297,
     128
    ],
    "examples": []
@@ -241,7 +299,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    27515,
+    27484,
     128
    ],
    "examples": []
@@ -255,7 +313,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    8229,
+    8227,
     128
    ],
    "examples": []
@@ -273,10 +331,15 @@
    "name": "Bill's Place",
    "url": "https://www.billsplaceharlem.com/",
    "read_url": "https://billsplaceharlem.com/",
-   "method": null,
-   "status": "blocked",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "calendar",
+   "tokens": [
+    4809,
+    64
+   ],
+   "examples": []
   },
   {
    "name": "Birds",
@@ -287,8 +350,22 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    3817,
+    3816,
     64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Bowery Ballroom",
+   "url": "https://www.boweryballroom.com/",
+   "read_url": "https://mercuryeastpresents.com/boweryballroom/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    11984,
+    128
    ],
    "examples": []
   },
@@ -301,7 +378,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    8341,
+    8340,
     64
    ],
    "examples": []
@@ -313,10 +390,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    7305,
-    136
+    7426,
+    132
    ],
    "examples": []
   },
@@ -329,7 +406,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6672,
+    6804,
     64
    ],
    "examples": []
@@ -343,7 +420,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    5224,
+    5222,
     68
    ],
    "examples": []
@@ -366,7 +443,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    14252,
+    14251,
     128
    ],
    "examples": []
@@ -375,32 +452,15 @@
    "name": "Brooklyn Conservatory of Music",
    "url": "https://bkcm.org/events/",
    "read_url": "https://bkcm.org/events/",
-   "method": null,
-   "status": "blocked",
-   "shows": 0,
-   "detail": "HTTP 403"
-  },
-  {
-   "name": "Brooklyn Music Kitchen",
-   "url": "https://www.brooklynmusickitchen.com/",
-   "read_url": "https://brooklynmusickitchen.com/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar; dropped 1× not a public performance",
+   "detail": "calendar",
    "tokens": [
-    9949,
-    279
+    9414,
+    64
    ],
-   "examples": [
-    {
-     "title": "Private Party",
-     "start_time": "",
-     "date_evidence": "Wed - Dec 23",
-     "time_evidence": "",
-     "why": "not a public performance"
-    }
-   ]
+   "examples": []
   },
   {
    "name": "Brooklyn Paramount",
@@ -420,38 +480,32 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    20882,
+    19584,
     64
-   ],
-   "examples": []
-  },
-  {
-   "name": "Café Carlyle",
-   "url": "https://www.rosewoodhotels.com/en/the-carlyle-new-york/dining/cafe-carlyle",
-   "read_url": "https://www.rosewoodhotels.com/en/the-carlyle-new-york/dining/cafe-carlyle",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "not_a_calendar",
-   "tokens": [
-    8927,
-    68
    ],
    "examples": []
   },
   {
    "name": "Café Erzulie",
    "url": "https://www.cafeerzulie.com/",
-   "read_url": "https://www.cafeerzulie.com/",
+   "read_url": "https://www.cafeerzulie.com/events",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar; dropped 1× time quote not found on page; event page gave no time (none-tonight)",
    "tokens": [
-    3691,
-    68
+    14878,
+    493
    ],
-   "examples": []
+   "examples": [
+    {
+     "title": "Christmas",
+     "start_time": "",
+     "date_evidence": "Thu, Dec 24, 12:00 AM – Fri, Dec 25, 12:00 AM",
+     "time_evidence": "",
+     "why": "time quote not found on page"
+    }
+   ]
   },
   {
    "name": "Carro Café",
@@ -462,7 +516,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6369,
+    6367,
     64
    ],
    "examples": []
@@ -474,24 +528,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
-   "tokens": [
-    12956,
-    68
-   ],
-   "examples": []
-  },
-  {
-   "name": "Cathedral of St. John the Divine",
-   "url": "https://www.stjohndivine.org/",
-   "read_url": "https://www.stjohndivine.org/",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
    "detail": "calendar",
    "tokens": [
-    13399,
-    769
+    13050,
+    64
    ],
    "examples": []
   },
@@ -502,10 +542,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    15530,
-    68
+    15816,
+    64
    ],
    "examples": []
   },
@@ -516,9 +556,9 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "no_events_tonight",
    "tokens": [
-    6795,
+    6794,
     68
    ],
    "examples": []
@@ -532,7 +572,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    4547,
+    4546,
     68
    ],
    "examples": []
@@ -546,7 +586,7 @@
    "shows": 0,
    "detail": "unreadable",
    "tokens": [
-    3027,
+    3026,
     65
    ],
    "examples": []
@@ -560,7 +600,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    6047,
+    6046,
     68
    ],
    "examples": []
@@ -574,8 +614,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    8782,
-    64
+    10583,
+    677
    ],
    "examples": []
   },
@@ -586,21 +626,12 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "no_events_tonight",
+   "detail": "calendar",
    "tokens": [
-    13462,
-    132
+    13460,
+    329
    ],
    "examples": []
-  },
-  {
-   "name": "City Winery",
-   "url": "https://citywinery.com/new-york-city",
-   "read_url": "https://citywinery.com/new-york-city",
-   "method": null,
-   "status": "blocked",
-   "shows": 0,
-   "detail": "HTTP 403"
   },
   {
    "name": "Close Up",
@@ -611,7 +642,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    17231,
+    17345,
     128
    ],
    "examples": []
@@ -632,18 +663,18 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar; dropped 1× date quote not found on page",
+   "detail": "calendar; dropped 1× not a public performance",
    "tokens": [
-    23631,
-    175
+    26169,
+    495
    ],
    "examples": [
     {
-     "title": "Loose Lips Comedy Show",
-     "start_time": "7:00 PM",
-     "date_evidence": "2",
-     "time_evidence": "7:00 PM Loose Lips Comedy Show",
-     "why": "date quote not found on page"
+     "title": "Closed for Christmas Eve",
+     "start_time": "12:00 PM",
+     "date_evidence": "24",
+     "time_evidence": "12:00 PM  Closed for Christmas Eve",
+     "why": "not a public performance"
     }
    ]
   },
@@ -656,7 +687,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    11579,
+    11574,
     128
    ],
    "examples": []
@@ -670,7 +701,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6713,
+    6711,
     128
    ],
    "examples": []
@@ -691,7 +722,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    12364,
+    12362,
     64
    ],
    "examples": []
@@ -705,8 +736,50 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7836,
+    7835,
     64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Dizzy's Club",
+   "url": "https://jazz.org/dizzys/",
+   "read_url": "https://jazz.org/dizzys/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    12453,
+    132
+   ],
+   "examples": []
+  },
+  {
+   "name": "Django",
+   "url": "https://www.thedjangonyc.com/",
+   "read_url": "https://www.thedjangonyc.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "closed tonight; dropped 1× venue closed tonight",
+   "tokens": [
+    11871,
+    246
+   ],
+   "examples": []
+  },
+  {
+   "name": "Don't Tell Mama",
+   "url": "https://shows.donttellmamanyc.com/",
+   "read_url": "https://shows.donttellmamanyc.com/shows/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    9100,
+    132
    ],
    "examples": []
   },
@@ -714,10 +787,15 @@
    "name": "Downtown Music Gallery",
    "url": "https://www.downtownmusicgallery.com/",
    "read_url": "https://www.downtownmusicgallery.com/",
-   "method": null,
-   "status": "error",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "TimeoutError: Page.goto: Timeout 30000ms exceeded."
+   "detail": "calendar",
+   "tokens": [
+    9727,
+    132
+   ],
+   "examples": []
   },
   {
    "name": "Drom",
@@ -728,7 +806,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    17689,
+    17688,
     128
    ],
    "examples": []
@@ -742,7 +820,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    12879,
+    12877,
     64
    ],
    "examples": []
@@ -756,8 +834,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7934,
-    64
+    9594,
+    871
    ],
    "examples": []
   },
@@ -770,7 +848,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6352,
+    6274,
     64
    ],
    "examples": []
@@ -784,7 +862,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    10227,
+    10226,
     64
    ],
    "examples": []
@@ -798,24 +876,54 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6769,
+    6767,
     64
    ],
    "examples": []
   },
   {
-   "name": "Gabriela",
-   "url": "https://nyctourism.com/nightlife/gabriela/",
-   "read_url": "https://www.nyctourism.com/nightlife/gabriela/",
+   "name": "Freddy's Bar",
+   "url": "https://www.freddysbar.com/",
+   "read_url": "https://www.freddysbar.com/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar; dropped 1× date quote not found on page",
    "tokens": [
-    5639,
-    68
+    18902,
+    233
    ],
-   "examples": []
+   "examples": [
+    {
+     "title": "The Bureau Band Plays Freddy's Bar",
+     "start_time": "8:00 PM",
+     "date_evidence": "4",
+     "time_evidence": "8:00 PM – 8:45 PM",
+     "why": "date quote not found on page"
+    }
+   ]
+  },
+  {
+   "name": "Friends and Lovers",
+   "url": "https://www.fnlbk.com/",
+   "read_url": "https://www.fnlbk.com/upcoming",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar; dropped 1× time quote not found on page; event page gave no time (none-tonight)",
+   "tokens": [
+    12913,
+    426
+   ],
+   "examples": [
+    {
+     "title": "Open Jams",
+     "start_time": "",
+     "date_evidence": "DEC 23 TO DEC 24",
+     "time_evidence": "",
+     "why": "time quote not found on page"
+    }
+   ]
   },
   {
    "name": "Gibney",
@@ -824,10 +932,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "no_events_tonight",
+   "detail": "calendar",
    "tokens": [
-    5592,
-    68
+    5591,
+    64
    ],
    "examples": []
   },
@@ -840,7 +948,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    3875,
+    3874,
     68
    ],
    "examples": []
@@ -854,7 +962,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6092,
+    6091,
     64
    ],
    "examples": []
@@ -868,19 +976,10 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5417,
+    5646,
     64
    ],
    "examples": []
-  },
-  {
-   "name": "Grace Church",
-   "url": "https://gracechurchnyc.org/",
-   "read_url": "https://gracechurchnyc.org/",
-   "method": "WordPress calendar",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "left out 1 non-performance listing"
   },
   {
    "name": "Gramercy Theatre",
@@ -900,8 +999,22 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    12408,
+    12631,
     128
+   ],
+   "examples": []
+  },
+  {
+   "name": "Groove",
+   "url": "https://www.clubgroovenyc.com/",
+   "read_url": "https://www.clubgroovenyc.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    4236,
+    64
    ],
    "examples": []
   },
@@ -914,22 +1027,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    4010,
+    4165,
     64
-   ],
-   "examples": []
-  },
-  {
-   "name": "Harlem Jazz Series",
-   "url": "https://harlemjazzboxx.com/",
-   "read_url": "https://www.harlemjazzboxx.com/event-calendar",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar",
-   "tokens": [
-    8140,
-    128
    ],
    "examples": []
   },
@@ -940,9 +1039,9 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "no_events_tonight",
    "tokens": [
-    8136,
+    8135,
     68
    ],
    "examples": []
@@ -956,7 +1055,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    7889,
+    7847,
     68
    ],
    "examples": []
@@ -964,14 +1063,14 @@
   {
    "name": "Holy Trinity Lutheran Church",
    "url": "https://www.holytrinitynyc.org/",
-   "read_url": "https://www.holytrinitynyc.org/",
+   "read_url": "https://www.holytrinitynyc.org/events",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5344,
-    64
+    9741,
+    580
    ],
    "examples": []
   },
@@ -982,9 +1081,9 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    5720,
+    5719,
     132
    ],
    "examples": []
@@ -998,7 +1097,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    9215,
+    9214,
     64
    ],
    "examples": []
@@ -1012,7 +1111,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    27657,
+    27655,
     132
    ],
    "examples": []
@@ -1029,14 +1128,14 @@
   {
    "name": "ISSUE Project Room",
    "url": "https://issueprojectroom.org/",
-   "read_url": "https://issueprojectroom.org/events?page=1",
+   "read_url": "https://issueprojectroom.org/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    16564,
-    128
+    16057,
+    64
    ],
    "examples": []
   },
@@ -1049,7 +1148,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    9712,
+    9711,
     128
    ],
    "examples": []
@@ -1057,11 +1156,30 @@
   {
    "name": "Joe's Pub",
    "url": "https://publictheater.org/joes-pub/",
-   "read_url": "https://publictheater.org/joes-pub/",
-   "method": null,
-   "status": "blocked",
+   "read_url": "https://publictheater.org/calendar?programs=2,9",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "calendar",
+   "tokens": [
+    13733,
+    128
+   ],
+   "examples": []
+  },
+  {
+   "name": "Kings Theatre",
+   "url": "https://www.kingstheatre.com/events",
+   "read_url": "https://us.atgtickets.com/venues/kings-theatre-brooklyn/whats-on/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    15065,
+    64
+   ],
+   "examples": []
   },
   {
    "name": "Knickerbocker Bar & Grill",
@@ -1072,7 +1190,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    4335,
+    4334,
     68
    ],
    "examples": []
@@ -1086,7 +1204,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7735,
+    7740,
     64
    ],
    "examples": []
@@ -1100,8 +1218,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7491,
-    132
+    7557,
+    128
    ],
    "examples": []
   },
@@ -1114,7 +1232,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    10974,
+    10971,
     136
    ],
    "examples": []
@@ -1126,23 +1244,9 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "no_events_tonight",
-   "tokens": [
-    5821,
-    68
-   ],
-   "examples": []
-  },
-  {
-   "name": "Le Bain",
-   "url": "https://www.standardhotels.com/high-line/venues/le-bain",
-   "read_url": "https://www.standardhotels.com/new-york/features/le-bain",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6882,
+    5820,
     64
    ],
    "examples": []
@@ -1156,8 +1260,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6469,
-    128
+    6427,
+    132
    ],
    "examples": []
   },
@@ -1168,24 +1272,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar",
+   "detail": "no_events_tonight",
    "tokens": [
-    3962,
-    64
-   ],
-   "examples": []
-  },
-  {
-   "name": "Lincoln Center",
-   "url": "https://www.lincolncenter.org/lincoln-center-at-home/calendar",
-   "read_url": "https://www.lincolncenter.org/lincoln-center-at-home/calendar",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar",
-   "tokens": [
-    15063,
-    3242
+    3961,
+    68
    ],
    "examples": []
   },
@@ -1198,7 +1288,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7334,
+    7311,
     64
    ],
    "examples": []
@@ -1212,19 +1302,10 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    11488,
-    407
+    9624,
+    64
    ],
    "examples": []
-  },
-  {
-   "name": "Lucille's Harlem",
-   "url": "https://ma.to/venue/lucillesharlem",
-   "read_url": "https://ma.to/venue/lucillesharlem",
-   "method": null,
-   "status": "blocked",
-   "shows": 0,
-   "detail": "HTTP 403"
   },
   {
    "name": "Manhattan School of Music",
@@ -1262,7 +1343,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    3477,
+    3476,
     68
    ],
    "examples": []
@@ -1274,9 +1355,9 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "no_events_tonight",
    "tokens": [
-    8400,
+    8399,
     136
    ],
    "examples": []
@@ -1290,8 +1371,22 @@
    "shows": 0,
    "detail": "sent Monday, December 7, 2026",
    "tokens": [
-    3977,
+    3976,
     136
+   ],
+   "examples": []
+  },
+  {
+   "name": "Mercury Lounge",
+   "url": "https://www.mercuryeastpresents.com/mercurylounge/",
+   "read_url": "https://mercuryeastpresents.com/mercurylounge/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    12658,
+    128
    ],
    "examples": []
   },
@@ -1304,7 +1399,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    5932,
+    5931,
     136
    ],
    "examples": []
@@ -1325,7 +1420,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5972,
+    5971,
     64
    ],
    "examples": []
@@ -1339,7 +1434,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    4907,
+    4906,
     64
    ],
    "examples": []
@@ -1351,10 +1446,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "no_events_tonight",
+   "detail": "calendar",
    "tokens": [
-    9061,
-    132
+    9059,
+    128
    ],
    "examples": []
   },
@@ -1367,7 +1462,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6486,
+    6476,
     128
    ],
    "examples": []
@@ -1375,11 +1470,16 @@
   {
    "name": "Music Hall of Williamsburg",
    "url": "https://www.musichallofwilliamsburg.com/",
-   "read_url": "https://www.musichallofwilliamsburg.com/",
-   "method": null,
-   "status": "blocked",
+   "read_url": "https://www.bowerypresents.com/music-hall-of-williamsburg/",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "not_a_calendar",
+   "tokens": [
+    3930,
+    68
+   ],
+   "examples": []
   },
   {
    "name": "National Jazz Museum in Harlem",
@@ -1399,22 +1499,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    9550,
+    9549,
     128
-   ],
-   "examples": []
-  },
-  {
-   "name": "Nebula",
-   "url": "https://nebulanewyork.com/events/",
-   "read_url": "https://www.nebulanewyork.com/events",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar",
-   "tokens": [
-    8465,
-    64
    ],
    "examples": []
   },
@@ -1427,7 +1513,7 @@
    "shows": 0,
    "detail": "single_event",
    "tokens": [
-    6827,
+    6825,
     64
    ],
    "examples": []
@@ -1450,8 +1536,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    13300,
-    132
+    12217,
+    64
    ],
    "examples": []
   },
@@ -1465,44 +1551,66 @@
    "detail": "HTTP 403"
   },
   {
+   "name": "Nublu Classic",
+   "url": "https://nublu.net/",
+   "read_url": "https://nublu.net/program",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar; dropped 1× not a public performance",
+   "tokens": [
+    7583,
+    399
+   ],
+   "examples": [
+    {
+     "title": "Happy Holidays",
+     "start_time": "",
+     "date_evidence": "Thursday\nDecember\n24",
+     "time_evidence": "",
+     "why": "not a public performance"
+    }
+   ]
+  },
+  {
    "name": "NYPL Bruno Walter Auditorium",
    "url": "https://www.nypl.org/locations/lpa",
    "read_url": "https://www.nypl.org/locations/lpa",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    8760,
-    136
+    9051,
+    128
    ],
    "examples": []
   },
   {
    "name": "OPERA America National Opera Center",
    "url": "https://www.operaamerica.org/",
-   "read_url": "https://www.operaamerica.org/calendar#eyJxIjoiIiwiY29xIjoiIiwidHlwZXMiOltdLCJ6aXAiOiIiLCJzdGF0ZXMiOltdLCJmcm9tIjoiMjAyNi0xMi0yMyIsInRvIjoiMjAyNi0xMi0yMyIsImNvbXBhbnlJZCI6MCwicGFnZSI6MSwicGFnZVNpemUiOjEyLCJjb21wYW5pZXMiOltdfQ%3D%3D",
+   "read_url": "https://www.operaamerica.org/calendar#eyJxIjoiIiwiY29xIjoiIiwidHlwZXMiOltdLCJ6aXAiOiIiLCJzdGF0ZXMiOltdLCJmcm9tIjoiMjAyNi0xMi0yNCIsInRvIjoiMjAyNi0xMi0yNCIsImNvbXBhbnlJZCI6MCwicGFnZSI6MSwicGFnZVNpemUiOjEyLCJjb21wYW5pZXMiOltdfQ%3D%3D",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar; dropped 1× listed in another city, 1× listed at another venue",
    "tokens": [
-    15841,
-    575
+    15829,
+    509
    ],
    "examples": [
     {
      "title": "All Is Calm",
-     "start_time": "7:30 PM",
-     "date_evidence": "Today, December 23rd, 2026",
-     "time_evidence": "12/23/2026 7:30 PM ET – Eastern Time",
+     "start_time": "1:00 PM",
+     "date_evidence": "Today, December 24th, 2026",
+     "time_evidence": "12/24/2026 1:00 PM ET – Eastern Time",
      "why": "listed in another city"
     },
     {
-     "title": "Samson et Dalila",
-     "start_time": "7:30 PM",
-     "date_evidence": "Today, December 23rd, 2026",
-     "time_evidence": "12/23/2026 7:30 PM ET – Eastern Time",
+     "title": "The Magic Flute",
+     "start_time": "12:00 PM",
+     "date_evidence": "Today, December 24th, 2026",
+     "time_evidence": "12/24/2026 12:00 PM ET – Eastern Time",
      "why": "listed at another venue"
     }
    ]
@@ -1516,7 +1624,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    3625,
+    3624,
     68
    ],
    "examples": []
@@ -1530,7 +1638,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    10949,
+    10947,
     64
    ],
    "examples": []
@@ -1544,8 +1652,22 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    4660,
+    4659,
     68
+   ],
+   "examples": []
+  },
+  {
+   "name": "Pangea",
+   "url": "http://www.pangeanyc.com/music/",
+   "read_url": "http://www.pangeanyc.com/show/cabaret-room-shinhae-trio-holiday-concert-2026-700pm/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "single_event",
+   "tokens": [
+    10975,
+    128
    ],
    "examples": []
   },
@@ -1558,7 +1680,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5426,
+    5425,
     64
    ],
    "examples": []
@@ -1567,10 +1689,38 @@
    "name": "Park Avenue Armory",
    "url": "https://www.armoryonpark.org/",
    "read_url": "https://www.armoryonpark.org/",
-   "method": null,
-   "status": "blocked",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "no_events_tonight",
+   "tokens": [
+    9592,
+    132
+   ],
+   "examples": []
+  },
+  {
+   "name": "Pete's Candy Store",
+   "url": "https://www.petescandystore.com/",
+   "read_url": "https://www.petescandystore.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    4358,
+    128
+   ],
+   "examples": []
+  },
+  {
+   "name": "Pianos",
+   "url": "https://www.pianosnyc.com/",
+   "read_url": "https://pianosnyc.com/shows",
+   "method": "event data",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "left out 1 non-performance listing"
   },
   {
    "name": "Pioneer Works",
@@ -1581,7 +1731,7 @@
    "shows": 0,
    "detail": "unreadable",
    "tokens": [
-    4981,
+    4980,
     133
    ],
    "examples": []
@@ -1595,7 +1745,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    11370,
+    11369,
     128
    ],
    "examples": []
@@ -1609,7 +1759,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    7640,
+    7763,
     136
    ],
    "examples": []
@@ -1623,7 +1773,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    15615,
+    15614,
     64
    ],
    "examples": []
@@ -1637,7 +1787,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    3455,
+    3454,
     68
    ],
    "examples": []
@@ -1651,7 +1801,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    7990,
+    7989,
     64
    ],
    "examples": []
@@ -1665,7 +1815,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    9899,
+    9897,
     64
    ],
    "examples": []
@@ -1679,7 +1829,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    26522,
+    26592,
     64
    ],
    "examples": []
@@ -1693,7 +1843,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    6289,
+    6287,
     68
    ],
    "examples": []
@@ -1716,7 +1866,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    16147,
+    16091,
     128
    ],
    "examples": []
@@ -1728,10 +1878,24 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar",
+   "detail": "not_a_calendar",
    "tokens": [
-    7237,
-    64
+    7236,
+    68
+   ],
+   "examples": []
+  },
+  {
+   "name": "S.O.B.'s",
+   "url": "https://sobs.com/",
+   "read_url": "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "single_event",
+   "tokens": [
+    7120,
+    128
    ],
    "examples": []
   },
@@ -1745,28 +1909,6 @@
    "detail": "left out 1 non-performance listing"
   },
   {
-   "name": "Saint Thomas Church Fifth Avenue",
-   "url": "https://www.saintthomaschurch.org/",
-   "read_url": "https://www.saintthomaschurch.org/",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar; dropped 1× not a public performance",
-   "tokens": [
-    16798,
-    371
-   ],
-   "examples": [
-    {
-     "title": "Shrine Prayers (Intercessions) and Mass",
-     "start_time": "12:00 PM",
-     "date_evidence": "Wednesday, December 23, 2026 @ 12:00 p.m.",
-     "time_evidence": "Wednesday, December 23, 2026 @ 12:00 p.m.",
-     "why": "not a public performance"
-    }
-   ]
-  },
-  {
    "name": "Saint Vitus",
    "url": "https://www.saintvitusbar.com/",
    "read_url": "https://www.saintvitusbar.com/",
@@ -1775,22 +1917,8 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    8257,
+    8256,
     64
-   ],
-   "examples": []
-  },
-  {
-   "name": "Scandinavia House",
-   "url": "https://www.scandinaviahouse.org/",
-   "read_url": "https://www.scandinaviahouse.org/event/",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar",
-   "tokens": [
-    15053,
-    128
    ],
    "examples": []
   },
@@ -1803,7 +1931,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    4055,
+    4054,
     68
    ],
    "examples": []
@@ -1817,27 +1945,46 @@
    "shows": 0,
    "detail": "calendar; dropped 1× not a public performance",
    "tokens": [
-    6881,
-    269
+    6880,
+    249
    ],
    "examples": [
     {
-     "title": "Christmas & Winter in NYC",
-     "start_time": "9:00 AM",
-     "date_evidence": "DECEMBER 2, 2026 - JANUARY 30, 2027",
-     "time_evidence": "9:00 AM – 6:00PM, MONDAY – SATURDAY",
+     "title": "The Little Match Girl",
+     "start_time": "7:00 PM",
+     "date_evidence": "DECEMBER 30 - 31, 2026",
+     "time_evidence": "DECEMBER 30TH AT 2:00PM AND 7:00PM",
      "why": "not a public performance"
     }
    ]
   },
   {
-   "name": "Sid Gold's Request Room",
-   "url": "https://www.sidgolds.com/",
-   "read_url": "https://sidgolds.com/detroit/events/",
-   "method": "WordPress calendar",
+   "name": "Silo",
+   "url": "https://www.silobrooklyn.com/",
+   "read_url": "https://www.silobrooklyn.com/",
+   "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "left out 1 non-performance listing"
+   "detail": "calendar",
+   "tokens": [
+    7380,
+    64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Silvana",
+   "url": "https://www.silvana-nyc.com/",
+   "read_url": "https://www.silvana-nyc.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    15354,
+    64
+   ],
+   "examples": []
   },
   {
    "name": "Sistas' Place",
@@ -1848,7 +1995,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6974,
+    6357,
     64
    ],
    "examples": []
@@ -1869,10 +2016,24 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    8006,
-    68
+    11466,
+    64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Snug Harbor Cultural Center",
+   "url": "https://snug-harbor.org/",
+   "read_url": "https://snug-harbor.org/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    12017,
+    128
    ],
    "examples": []
   },
@@ -1885,52 +2046,46 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6321,
+    6320,
     64
    ],
    "examples": []
   },
   {
-   "name": "Sony Hall",
-   "url": "https://sonyhall.com/events/",
-   "read_url": "https://sonyhall.com/shows/",
+   "name": "Somewhere Nowhere",
+   "url": "https://www.somewherenowherenyc.com/",
+   "read_url": "https://www.somewherenowherenyc.com/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    10252,
+    6090,
     64
-   ],
-   "examples": []
-  },
-  {
-   "name": "St. Ann & the Holy Trinity",
-   "url": "https://www.stannholytrinity.org/",
-   "read_url": "https://www.stannholytrinity.org/",
-   "method": "AI",
-   "status": "none-tonight",
-   "shows": 0,
-   "detail": "calendar",
-   "tokens": [
-    8660,
-    132
    ],
    "examples": []
   },
   {
    "name": "St. Bartholomew's Church",
    "url": "https://stbarts.org/",
-   "read_url": "https://stbarts.org/music/concerts/",
+   "read_url": "https://stbarts.org/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "no_events_tonight",
+   "detail": "calendar; dropped 1× time quote not found on page; event page gave no time (none-tonight)",
    "tokens": [
-    11349,
-    136
+    10846,
+    1002
    ],
-   "examples": []
+   "examples": [
+    {
+     "title": "A Quiet Christmas Eucharist",
+     "start_time": "",
+     "date_evidence": "Thursday, Dec 24, 2026",
+     "time_evidence": "",
+     "why": "time quote not found on page"
+    }
+   ]
   },
   {
    "name": "St. George Theatre",
@@ -1941,7 +2096,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    16546,
+    16544,
     128
    ],
    "examples": []
@@ -1950,10 +2105,29 @@
    "name": "St. Patrick's Cathedral",
    "url": "https://saintpatrickscathedral.org/",
    "read_url": "https://saintpatrickscathedral.org/",
-   "method": null,
-   "status": "blocked",
+   "method": "AI",
+   "status": "none-tonight",
    "shows": 0,
-   "detail": "HTTP 403"
+   "detail": "not_a_calendar",
+   "tokens": [
+    10034,
+    136
+   ],
+   "examples": []
+  },
+  {
+   "name": "Sunny's Red Hook",
+   "url": "https://www.sunnysredhook.com/",
+   "read_url": "https://www.sunnysredhook.com/calendar2/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    6731,
+    128
+   ],
+   "examples": []
   },
   {
    "name": "Sunnyvale",
@@ -1964,7 +2138,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    15140,
+    15139,
     68
    ],
    "examples": []
@@ -1978,7 +2152,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5774,
+    5772,
     64
    ],
    "examples": []
@@ -1990,24 +2164,24 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    9836,
-    68
+    9835,
+    64
    ],
    "examples": []
   },
   {
    "name": "Tenri Cultural Institute",
    "url": "https://tenri.org/",
-   "read_url": "https://tenri.org/",
+   "read_url": "https://tenri.org/schedule-of-classes/",
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    4656,
-    68
+    11757,
+    128
    ],
    "examples": []
   },
@@ -2020,7 +2194,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    20909,
+    19652,
     64
    ],
    "examples": []
@@ -2032,10 +2206,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar",
+   "detail": "no_events_tonight",
    "tokens": [
-    4385,
-    64
+    4838,
+    136
    ],
    "examples": []
   },
@@ -2049,6 +2223,20 @@
    "detail": "HTTP 429"
   },
   {
+   "name": "The Bitter End",
+   "url": "https://www.bitterend.com/",
+   "read_url": "https://bitterend.com/#/events",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "closed tonight; dropped 1× venue closed tonight",
+   "tokens": [
+    13052,
+    235
+   ],
+   "examples": []
+  },
+  {
    "name": "The Broadway",
    "url": "https://www.thebroadway.nyc/",
    "read_url": "https://www.thebroadway.nyc/",
@@ -2057,7 +2245,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5512,
+    5405,
     64
    ],
    "examples": []
@@ -2071,7 +2259,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    4070,
+    4069,
     68
    ],
    "examples": []
@@ -2086,6 +2274,20 @@
    "detail": "HTTP 403"
   },
   {
+   "name": "The Delancey",
+   "url": "https://www.thedelancey.com/",
+   "read_url": "https://thedelancey.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "no_events_tonight",
+   "tokens": [
+    9270,
+    68
+   ],
+   "examples": []
+  },
+  {
    "name": "The Flatiron Room",
    "url": "https://www.theflatironroom.com/",
    "read_url": "https://www.theflatironroom.com/",
@@ -2094,7 +2296,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    5154,
+    5152,
     68
    ],
    "examples": []
@@ -2108,7 +2310,7 @@
    "shows": 0,
    "detail": "not_a_calendar",
    "tokens": [
-    7891,
+    7776,
     68
    ],
    "examples": []
@@ -2122,8 +2324,22 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    6484,
+    6482,
     64
+   ],
+   "examples": []
+  },
+  {
+   "name": "The Jazz Gallery",
+   "url": "https://jazzgallery.org/",
+   "read_url": "https://jazzgallery.org/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    17202,
+    128
    ],
    "examples": []
   },
@@ -2134,10 +2350,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "not_a_calendar",
+   "detail": "calendar",
    "tokens": [
-    6100,
-    68
+    6114,
+    64
    ],
    "examples": []
   },
@@ -2186,7 +2402,7 @@
    "shows": 0,
    "detail": "single_event",
    "tokens": [
-    7520,
+    7442,
     128
    ],
    "examples": []
@@ -2198,10 +2414,10 @@
    "method": "AI",
    "status": "none-tonight",
    "shows": 0,
-   "detail": "calendar",
+   "detail": "not_a_calendar",
    "tokens": [
-    8642,
-    128
+    8641,
+    132
    ],
    "examples": []
   },
@@ -2214,7 +2430,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    9369,
+    9367,
     64
    ],
    "examples": []
@@ -2228,7 +2444,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    11137,
+    11169,
     64
    ],
    "examples": []
@@ -2242,7 +2458,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    16812,
+    17066,
     64
    ],
    "examples": []
@@ -2256,7 +2472,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5634,
+    5632,
     64
    ],
    "examples": []
@@ -2270,7 +2486,7 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    21528,
+    21524,
     128
    ],
    "examples": []
@@ -2285,6 +2501,34 @@
    "detail": "HTTP 403"
   },
   {
+   "name": "Union Hall",
+   "url": "https://www.unionhallny.com/",
+   "read_url": "https://unionhallny.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    22321,
+    132
+   ],
+   "examples": []
+  },
+  {
+   "name": "Union Pool",
+   "url": "https://www.union-pool.com/",
+   "read_url": "https://www.union-pool.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "not_a_calendar",
+   "tokens": [
+    3512,
+    68
+   ],
+   "examples": []
+  },
+  {
    "name": "United Palace",
    "url": "https://www.unitedpalace.org/",
    "read_url": "https://unitedpalace.org/soniclive/",
@@ -2293,7 +2537,7 @@
    "shows": 0,
    "detail": "single_event",
    "tokens": [
-    7362,
+    7361,
     128
    ],
    "examples": []
@@ -2316,7 +2560,7 @@
    "shows": 0,
    "detail": "no_events_tonight",
    "tokens": [
-    13069,
+    13067,
     132
    ],
    "examples": []
@@ -2330,8 +2574,36 @@
    "shows": 0,
    "detail": "calendar",
    "tokens": [
-    5945,
+    5944,
     64
+   ],
+   "examples": []
+  },
+  {
+   "name": "Wild Horses",
+   "url": "https://www.wildhorsesnyc.com/",
+   "read_url": "https://wildhorsesnyc.com/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "calendar",
+   "tokens": [
+    6694,
+    409
+   ],
+   "examples": []
+  },
+  {
+   "name": "Wonderville",
+   "url": "https://www.wonderville.nyc/",
+   "read_url": "https://www.wonderville.nyc/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "closed tonight; dropped 1× venue closed tonight",
+   "tokens": [
+    7241,
+    257
    ],
    "examples": []
   },
@@ -2345,27 +2617,32 @@
    "detail": "HTTP 200"
   },
   {
+   "name": "Zinc Bar",
+   "url": "https://www.zincbar.com/calendar/",
+   "read_url": "https://www.zincbar.com/event/mark-gross/",
+   "method": "AI",
+   "status": "none-tonight",
+   "shows": 0,
+   "detail": "no_events_tonight",
+   "tokens": [
+    8870,
+    132
+   ],
+   "examples": []
+  },
+  {
    "name": "54 Below",
    "url": "https://54below.org/",
    "read_url": "https://54below.org/calendar/",
    "method": "AI",
    "status": "ok",
-   "shows": 3,
+   "shows": 1,
    "detail": "calendar",
    "tokens": [
-    17357,
-    823
+    17021,
+    419
    ],
    "examples": []
-  },
-  {
-   "name": "Alphaville",
-   "url": "https://www.alphavillebk.com/",
-   "read_url": "https://www.alphavillebk.com/",
-   "method": "event data",
-   "status": "ok",
-   "shows": 1,
-   "detail": null
   },
   {
    "name": "Arthur's Tavern",
@@ -2373,11 +2650,11 @@
    "read_url": "https://arthurstavern.nyc/events/",
    "method": "AI",
    "status": "ok",
-   "shows": 3,
+   "shows": 2,
    "detail": "calendar",
    "tokens": [
-    12405,
-    850
+    12362,
+    754
    ],
    "examples": []
   },
@@ -2387,49 +2664,13 @@
    "read_url": "https://www.bam.org/",
    "method": "AI",
    "status": "ok",
-   "shows": 15,
-   "detail": "calendar; +13 on second look",
-   "tokens": [
-    13526,
-    3157
-   ],
-   "examples": []
-  },
-  {
-   "name": "Bar Bayeux",
-   "url": "https://www.barbayeux.com/",
-   "read_url": "https://www.barbayeux.com/jazz",
-   "method": "AI",
-   "status": "ok",
-   "shows": 2,
+   "shows": 16,
    "detail": "calendar",
    "tokens": [
-    9218,
-    839
+    13886,
+    3200
    ],
    "examples": []
-  },
-  {
-   "name": "Bar LunÀtico",
-   "url": "https://www.barlunatico.com/",
-   "read_url": "https://www.barlunatico.com/music",
-   "method": "AI",
-   "status": "ok",
-   "shows": 2,
-   "detail": "calendar; dropped 1× date quote not found on page; +2 on second look",
-   "tokens": [
-    27135,
-    1190
-   ],
-   "examples": [
-    {
-     "title": "CHRISTMAS BASH WITH TOMEK MIERNOWSKI & FRIENDS",
-     "start_time": "9:00 PM",
-     "date_evidence": "DEC 23 ... December 23, 2026 9:00 PM – 11:30 PM",
-     "time_evidence": "December 23, 2026 9:00 PM – 11:30 PM",
-     "why": "date quote not found on page"
-    }
-   ]
   },
   {
    "name": "Barbès",
@@ -2440,8 +2681,8 @@
    "shows": 2,
    "detail": "calendar",
    "tokens": [
-    19653,
-    848
+    19311,
+    755
    ],
    "examples": []
   },
@@ -2454,8 +2695,8 @@
    "shows": 5,
    "detail": "calendar",
    "tokens": [
-    12305,
-    1380
+    12027,
+    1475
    ],
    "examples": []
   },
@@ -2466,10 +2707,10 @@
    "method": "AI",
    "status": "ok",
    "shows": 3,
-   "detail": "calendar; +1 on second look",
+   "detail": "calendar",
    "tokens": [
-    33108,
-    947
+    32890,
+    1189
    ],
    "examples": []
   },
@@ -2483,18 +2724,13 @@
    "detail": null
   },
   {
-   "name": "Bowery Ballroom",
-   "url": "https://www.boweryballroom.com/",
-   "read_url": "https://mercuryeastpresents.com/boweryballroom/",
-   "method": "AI",
+   "name": "Brooklyn Music Kitchen",
+   "url": "https://www.brooklynmusickitchen.com/",
+   "read_url": "https://brooklynmusickitchen.com/",
+   "method": "WordPress calendar",
    "status": "ok",
    "shows": 1,
-   "detail": "calendar",
-   "tokens": [
-    13484,
-    448
-   ],
-   "examples": []
+   "detail": null
   },
   {
    "name": "C'mon Everybody",
@@ -2511,11 +2747,40 @@
    "read_url": "https://www.cafewha.com/tickets-reservations",
    "method": "AI",
    "status": "ok",
-   "shows": 2,
+   "shows": 1,
+   "detail": "calendar; dropped 2× listed at another venue; +1 on second look",
+   "tokens": [
+    7271,
+    1178
+   ],
+   "examples": [
+    {
+     "title": "The Cafe Wha? House Band AT GROOVE | Thursday Set 1 | 9:00 pm",
+     "start_time": "9:00 PM",
+     "date_evidence": "Thu 24th December",
+     "time_evidence": "9:00 PM",
+     "why": "listed at another venue"
+    },
+    {
+     "title": "The Cafe Wha? House Band AT GROOVE | Thursday Set 2 | 10:30 pm",
+     "start_time": "10:30 PM",
+     "date_evidence": "Thu 24th December",
+     "time_evidence": "10:30 PM",
+     "why": "listed at another venue"
+    }
+   ]
+  },
+  {
+   "name": "Café Carlyle",
+   "url": "https://www.rosewoodhotels.com/en/the-carlyle-new-york/dining/cafe-carlyle",
+   "read_url": "https://www.rosewoodhotels.com/en/the-carlyle-new-york/experiences/calendar",
+   "method": "AI",
+   "status": "ok",
+   "shows": 1,
    "detail": "calendar",
    "tokens": [
-    7438,
-    670
+    16469,
+    432
    ],
    "examples": []
   },
@@ -2528,8 +2793,22 @@
    "shows": 1,
    "detail": "calendar",
    "tokens": [
-    12715,
-    438
+    12528,
+    406
+   ],
+   "examples": []
+  },
+  {
+   "name": "Cathedral of St. John the Divine",
+   "url": "https://www.stjohndivine.org/",
+   "read_url": "https://www.stjohndivine.org/",
+   "method": "AI",
+   "status": "ok",
+   "shows": 1,
+   "detail": "calendar",
+   "tokens": [
+    13724,
+    1309
    ],
    "examples": []
   },
@@ -2542,8 +2821,22 @@
    "shows": 1,
    "detail": "not_a_calendar; regular night from venues.json",
    "tokens": [
-    6451,
+    6449,
     136
+   ],
+   "examples": []
+  },
+  {
+   "name": "City Winery",
+   "url": "https://citywinery.com/new-york-city",
+   "read_url": "https://citywinery.com/pages/locations/new-york-city",
+   "method": "AI",
+   "status": "ok",
+   "shows": 1,
+   "detail": "calendar",
+   "tokens": [
+    13296,
+    436
    ],
    "examples": []
   },
@@ -2556,22 +2849,22 @@
    "shows": 1,
    "detail": "calendar; dropped 3× date quote is not tonight; regular night from venues.json",
    "tokens": [
-    5452,
-    741
+    5451,
+    796
    ],
    "examples": [
     {
-     "title": "Live Jazz at The Club Room",
+     "title": "Live jazz",
      "start_time": "7:30 PM",
-     "date_evidence": "Open Wednesday thru Sunday from 6:00PM ’til late",
+     "date_evidence": "Open Wednesday thru Sunday from 6:00PM ’til late.",
      "time_evidence": "Live jazz performers take the stage from 7:30PM to 8:30PM",
      "why": "date quote is not tonight"
     },
     {
-     "title": "Live Jazz at The Club Room",
+     "title": "Live jazz",
      "start_time": "9:00 PM",
-     "date_evidence": "Open Wednesday thru Sunday from 6:00PM ’til late",
-     "time_evidence": "again from 9:00PM to 10:00PM",
+     "date_evidence": "Open Wednesday thru Sunday from 6:00PM ’til late.",
+     "time_evidence": "and again from 9:00PM to 10:00PM",
      "why": "date quote is not tonight"
     },
     {
@@ -2584,91 +2877,49 @@
    ]
   },
   {
-   "name": "Dizzy's Club",
-   "url": "https://jazz.org/dizzys/",
-   "read_url": "https://jazz.org/dizzys/",
+   "name": "Gabriela",
+   "url": "https://nyctourism.com/nightlife/gabriela/",
+   "read_url": "https://www.nyctourism.com/nightlife/gabriela/",
    "method": "AI",
    "status": "ok",
-   "shows": 2,
-   "detail": "calendar",
+   "shows": 1,
+   "detail": "not_a_calendar; regular night from venues.json",
    "tokens": [
-    13724,
-    719
+    5637,
+    68
    ],
    "examples": []
   },
   {
-   "name": "Django",
-   "url": "https://www.thedjangonyc.com/",
-   "read_url": "https://www.thedjangonyc.com/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 4,
-   "detail": "calendar; +2 on second look",
-   "tokens": [
-    14167,
-    1028
-   ],
-   "examples": []
-  },
-  {
-   "name": "Don't Tell Mama",
-   "url": "https://shows.donttellmamanyc.com/",
-   "read_url": "https://shows.donttellmamanyc.com/shows/",
+   "name": "Grace Church",
+   "url": "https://gracechurchnyc.org/",
+   "read_url": "https://gracechurchnyc.org/",
    "method": "WordPress calendar",
    "status": "ok",
    "shows": 1,
-   "detail": null
+   "detail": "left out 4 non-performance listings"
   },
   {
-   "name": "Freddy's Bar",
-   "url": "https://www.freddysbar.com/",
-   "read_url": "https://www.freddysbar.com/events",
+   "name": "Harlem Jazz Series",
+   "url": "https://harlemjazzboxx.com/",
+   "read_url": "https://www.harlemjazzboxx.com/",
    "method": "AI",
    "status": "ok",
    "shows": 1,
-   "detail": "None",
+   "detail": "calendar; dropped 1× listed at another venue; regular night from venues.json",
    "tokens": [
-    26187,
-    602
-   ],
-   "examples": []
-  },
-  {
-   "name": "Friends and Lovers",
-   "url": "https://www.fnlbk.com/",
-   "read_url": "https://www.fnlbk.com/upcoming",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "calendar; dropped 1× time quote not found on page; +1 from event page https://www.fnlbk.com/upcoming/2026/12/23/open-jams",
-   "tokens": [
-    12914,
-    452
+    5661,
+    576
    ],
    "examples": [
     {
-     "title": "Open Jams",
-     "start_time": "",
-     "date_evidence": "DEC 23 TO DEC 24",
-     "time_evidence": "",
-     "why": "time quote not found on page"
+     "title": "Harlem Holiday Gospel Celebration",
+     "start_time": "11:00 AM",
+     "date_evidence": "Dec. 24, 25 and 26",
+     "time_evidence": "Dec. 24, 25 and 26 · 11:00 am",
+     "why": "listed at another venue"
     }
    ]
-  },
-  {
-   "name": "Groove",
-   "url": "https://www.clubgroovenyc.com/",
-   "read_url": "https://www.clubgroovenyc.com/events",
-   "method": "AI",
-   "status": "ok",
-   "shows": 2,
-   "detail": "calendar",
-   "tokens": [
-    13407,
-    569
-   ],
-   "examples": []
   },
   {
    "name": "JazzCultural",
@@ -2679,32 +2930,47 @@
    "shows": 2,
    "detail": "calendar",
    "tokens": [
-    11571,
-    579
+    10918,
+    576
    ],
    "examples": []
   },
   {
-   "name": "Kings Theatre",
-   "url": "https://www.kingstheatre.com/events",
-   "read_url": "https://us.atgtickets.com/venues/kings-theatre-brooklyn/whats-on/",
+   "name": "Le Bain",
+   "url": "https://www.standardhotels.com/high-line/venues/le-bain",
+   "read_url": "https://www.standardhotels.com/new-york/features/le-bain",
    "method": "AI",
    "status": "ok",
    "shows": 1,
-   "detail": "calendar; dropped 1× time quote not found on page; +1 from event page https://us.atgtickets.com/events/hip-hop-nutcracker/kings-theatre-brooklyn/",
+   "detail": "calendar",
    "tokens": [
-    16714,
-    487
+    8259,
+    460
    ],
-   "examples": [
-    {
-     "title": "Hip Hop Nutcracker",
-     "start_time": "",
-     "date_evidence": "Wed, Dec 23, 2026",
-     "time_evidence": "",
-     "why": "time quote not found on page"
-    }
-   ]
+   "examples": []
+  },
+  {
+   "name": "Lincoln Center",
+   "url": "https://www.lincolncenter.org/lincoln-center-at-home/calendar",
+   "read_url": "https://www.lincolncenter.org/lincoln-center-at-home/calendar",
+   "method": "AI",
+   "status": "ok",
+   "shows": 4,
+   "detail": "calendar",
+   "tokens": [
+    16609,
+    1451
+   ],
+   "examples": []
+  },
+  {
+   "name": "Lucille's Harlem",
+   "url": "https://ma.to/venue/lucillesharlem",
+   "read_url": "https://ma.to/venue/lucillesharlem",
+   "method": null,
+   "status": "ok",
+   "shows": 1,
+   "detail": "HTTP 403; regular night from venues.json"
   },
   {
    "name": "Lucinda's",
@@ -2715,22 +2981,8 @@
    "shows": 1,
    "detail": "calendar",
    "tokens": [
-    12049,
-    521
-   ],
-   "examples": []
-  },
-  {
-   "name": "Mercury Lounge",
-   "url": "https://www.mercuryeastpresents.com/mercurylounge/",
-   "read_url": "https://mercuryeastpresents.com/mercurylounge/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "calendar",
-   "tokens": [
-    14272,
-    460
+    12144,
+    388
    ],
    "examples": []
   },
@@ -2740,42 +2992,27 @@
    "read_url": "https://www.smallslive.com/",
    "method": "AI",
    "status": "ok",
-   "shows": 5,
+   "shows": 4,
    "detail": "calendar",
    "tokens": [
-    9615,
-    1485
+    9123,
+    1263
    ],
    "examples": []
   },
   {
-   "name": "Nublu Classic",
-   "url": "https://nublu.net/",
-   "read_url": "https://nublu.net/program",
+   "name": "Nebula",
+   "url": "https://nebulanewyork.com/events/",
+   "read_url": "https://www.nebulanewyork.com/events",
    "method": "AI",
    "status": "ok",
-   "shows": 2,
-   "detail": "calendar; dropped 2× listed at another venue; +2 on second look",
+   "shows": 1,
+   "detail": "calendar",
    "tokens": [
-    8394,
-    1021
+    10172,
+    403
    ],
-   "examples": [
-    {
-     "title": "DJ MONOFIED",
-     "start_time": "7:00 PM",
-     "date_evidence": "Wednesday\nDecember\n23",
-     "time_evidence": "7pm-11pm\nDJ MONOFIED",
-     "why": "listed at another venue"
-    },
-    {
-     "title": "DJ RYAN YOUNG",
-     "start_time": "11:00 PM",
-     "date_evidence": "Wednesday\nDecember\n23",
-     "time_evidence": "11pm-4am\nDJ RYAN YOUNG",
-     "why": "listed at another venue"
-    }
-   ]
+   "examples": []
   },
   {
    "name": "One Flight Up",
@@ -2784,23 +3021,23 @@
    "method": "AI",
    "status": "ok",
    "shows": 4,
-   "detail": "calendar; dropped 2× start time not in time quote; +1 from event page https://www.oneflightupjazz.com/live-music-calendar/ctgd53hbsys7cd4-xw9a8-ypszf-; +1 from event page https://www.oneflightupjazz.com/live-music-calendar/evan-schwam-trio",
+   "detail": "calendar; dropped 2× start time not in time quote; +1 from event page https://www.oneflightupjazz.com/live-music-calendar/ctgd53hbsys7cd4-xw9a8-ypszf-; +1 from event page https://www.oneflightupjazz.com/live-music-calendar/jam-session-hosted-by-etienn",
    "tokens": [
-    15151,
-    1525
+    15046,
+    1565
    ],
    "examples": [
     {
      "title": "Live Jazz with KEYED UP!",
      "start_time": "4:00 PM",
-     "date_evidence": "DECEMBER 23, 2026",
+     "date_evidence": "DECEMBER 24, 2026",
      "time_evidence": "4-6p. No cover!",
      "why": "start time not in time quote"
     },
     {
-     "title": "Evan Schwam Trio",
+     "title": "Jam Session",
      "start_time": "10:00 PM",
-     "date_evidence": "DECEMBER 23, 2026",
+     "date_evidence": "DECEMBER 24, 2026",
      "time_evidence": "10p-close. No cover. 1 drink minimum.",
      "why": "start time not in time quote"
     }
@@ -2815,42 +3052,10 @@
    "shows": 2,
    "detail": "calendar",
    "tokens": [
-    8578,
-    708
+    8586,
+    702
    ],
    "examples": []
-  },
-  {
-   "name": "Pangea",
-   "url": "http://www.pangeanyc.com/music/",
-   "read_url": "http://www.pangeanyc.com/show/cabaret-room-shinhae-trio-holiday-concert-2026-700pm/",
-   "method": "WordPress calendar",
-   "status": "ok",
-   "shows": 1,
-   "detail": null
-  },
-  {
-   "name": "Pete's Candy Store",
-   "url": "https://www.petescandystore.com/",
-   "read_url": "https://www.petescandystore.com/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 3,
-   "detail": "calendar",
-   "tokens": [
-    5106,
-    1060
-   ],
-   "examples": []
-  },
-  {
-   "name": "Pianos",
-   "url": "https://www.pianosnyc.com/",
-   "read_url": "https://pianosnyc.com/shows",
-   "method": "event data",
-   "status": "ok",
-   "shows": 1,
-   "detail": null
   },
   {
    "name": "Radio City Music Hall",
@@ -2861,24 +3066,33 @@
    "shows": 4,
    "detail": "calendar",
    "tokens": [
-    24860,
-    1308
+    25053,
+    1313
    ],
    "examples": []
   },
   {
-   "name": "S.O.B.'s",
-   "url": "https://sobs.com/",
-   "read_url": "https://sobs.com/",
+   "name": "Saint Thomas Church Fifth Avenue",
+   "url": "https://www.saintthomaschurch.org/",
+   "read_url": "https://www.saintthomaschurch.org/",
    "method": "AI",
    "status": "ok",
-   "shows": 1,
-   "detail": "calendar",
+   "shows": 2,
+   "detail": "calendar; +2 on second look",
    "tokens": [
-    11925,
-    376
+    18383,
+    908
    ],
    "examples": []
+  },
+  {
+   "name": "Scandinavia House",
+   "url": "https://www.scandinaviahouse.org/",
+   "read_url": "https://www.scandinaviahouse.org/",
+   "method": "WordPress calendar",
+   "status": "ok",
+   "shows": 2,
+   "detail": null
   },
   {
    "name": "Shrine",
@@ -2886,49 +3100,22 @@
    "read_url": "https://www.shrinenyc.com/",
    "method": "AI",
    "status": "ok",
-   "shows": 4,
+   "shows": 2,
    "detail": "calendar",
    "tokens": [
-    7063,
-    1105
+    6589,
+    873
    ],
    "examples": []
   },
   {
-   "name": "Silo",
-   "url": "https://www.silobrooklyn.com/",
-   "read_url": "https://www.silobrooklyn.com/",
-   "method": "AI",
+   "name": "Sid Gold's Request Room",
+   "url": "https://www.sidgolds.com/",
+   "read_url": "https://sidgolds.com/detroit/events/",
+   "method": "WordPress calendar",
    "status": "ok",
    "shows": 1,
-   "detail": "calendar; dropped 1× time quote not found on page; +1 from event page https://link.dice.fm/y1691d2ce3af",
-   "tokens": [
-    8195,
-    485
-   ],
-   "examples": [
-    {
-     "title": "OPEN DECKS W/ STEEN AND CHILLOSOPHY",
-     "start_time": "",
-     "date_evidence": "WED, DEC 23",
-     "time_evidence": "",
-     "why": "time quote not found on page"
-    }
-   ]
-  },
-  {
-   "name": "Silvana",
-   "url": "https://www.silvana-nyc.com/",
-   "read_url": "https://www.silvana-nyc.com/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "None",
-   "tokens": [
-    18221,
-    366
-   ],
-   "examples": []
+   "detail": null
   },
   {
    "name": "Smalls Jazz Club",
@@ -2937,20 +3124,12 @@
    "method": "AI",
    "status": "ok",
    "shows": 4,
-   "detail": "calendar; dropped 1× listed at another venue",
+   "detail": "calendar",
    "tokens": [
-    9559,
-    1827
+    9140,
+    1825
    ],
-   "examples": [
-    {
-     "title": "Jam Session Hosted By Carlos Abadie",
-     "start_time": "11:55 PM",
-     "date_evidence": "WED DEC 23",
-     "time_evidence": "FROM 11:55 PM - 4:00 AM",
-     "why": "listed at another venue"
-    }
-   ]
+   "examples": []
   },
   {
    "name": "Smoke Jazz Club",
@@ -2958,39 +3137,39 @@
    "read_url": "https://tickets.smokejazz.com/",
    "method": "AI",
    "status": "ok",
-   "shows": 2,
+   "shows": 3,
    "detail": "calendar",
    "tokens": [
-    14433,
-    926
+    21512,
+    1209
    ],
    "examples": []
   },
   {
-   "name": "Snug Harbor Cultural Center",
-   "url": "https://snug-harbor.org/",
-   "read_url": "https://snug-harbor.org/",
+   "name": "Sony Hall",
+   "url": "https://sonyhall.com/events/",
+   "read_url": "https://sonyhall.com/shows/",
    "method": "AI",
    "status": "ok",
    "shows": 1,
    "detail": "calendar",
    "tokens": [
-    12868,
-    377
+    12239,
+    429
    ],
    "examples": []
   },
   {
-   "name": "Somewhere Nowhere",
-   "url": "https://www.somewherenowherenyc.com/",
-   "read_url": "https://www.somewherenowherenyc.com/events?",
+   "name": "St. Ann & the Holy Trinity",
+   "url": "https://www.stannholytrinity.org/",
+   "read_url": "https://www.stannholytrinity.org/",
    "method": "AI",
    "status": "ok",
-   "shows": 3,
+   "shows": 1,
    "detail": "calendar",
    "tokens": [
-    12811,
-    792
+    9587,
+    808
    ],
    "examples": []
   },
@@ -3003,22 +3182,8 @@
    "shows": 1,
    "detail": "calendar",
    "tokens": [
-    7275,
-    414
-   ],
-   "examples": []
-  },
-  {
-   "name": "Sunny's Red Hook",
-   "url": "https://www.sunnysredhook.com/",
-   "read_url": "https://www.sunnysredhook.com/calendar2/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "calendar",
-   "tokens": [
-    7428,
-    432
+    7271,
+    397
    ],
    "examples": []
   },
@@ -3031,8 +3196,8 @@
    "shows": 2,
    "detail": "calendar",
    "tokens": [
-    27613,
-    626
+    27701,
+    659
    ],
    "examples": []
   },
@@ -3043,81 +3208,39 @@
    "method": "AI",
    "status": "ok",
    "shows": 2,
-   "detail": "calendar; dropped 2× time quote not found on page; +1 from event page https://www.terraza7.com/detalles-y-registro/xianix-barrera-nueva-york-flamenco-; +1 from event page https://www.terraza7.com/detalles-y-registro/xianix-barrera-nueva-york-flamenco-",
+   "detail": "calendar; dropped 2× time quote not found on page; +1 from event page https://www.terraza7.com/detalles-y-registro/baden-goyo-trio-guachafita-navidena; +1 from event page https://www.terraza7.com/detalles-y-registro/baden-goyo-trio-guachafita-navidena",
    "tokens": [
-    10118,
-    1026
+    10538,
+    687
    ],
    "examples": [
     {
-     "title": "Xianix Barrera & Nueva York Flamenco City| Flamenco | First Set",
+     "title": "Baden Goyo Trio | Guachafita Navideña Venezolana | First Set",
      "start_time": "",
-     "date_evidence": "Wed, Dec 23",
+     "date_evidence": "Thu, Dec 24",
      "time_evidence": "",
      "why": "time quote not found on page"
     },
     {
-     "title": "Xianix Barrera & Nueva York Flamenco City | Flamenco | Second Set",
+     "title": "Baden Goyo Trio | Guachafita Navideña Venezolana | Second Set",
      "start_time": "",
-     "date_evidence": "Wed, Dec 23",
+     "date_evidence": "Thu, Dec 24",
      "time_evidence": "",
      "why": "time quote not found on page"
     }
    ]
   },
   {
-   "name": "The Bitter End",
-   "url": "https://www.bitterend.com/",
-   "read_url": "https://bitterend.com/#/events",
-   "method": "AI",
-   "status": "ok",
-   "shows": 3,
-   "detail": "calendar",
-   "tokens": [
-    15817,
-    798
-   ],
-   "examples": []
-  },
-  {
    "name": "The Cutting Room",
    "url": "https://www.thecuttingroomnyc.com/",
-   "read_url": "email: Tis the Season to be Out and Rocking!",
+   "read_url": "email: This Week at the Cutting Room",
    "method": "newsletter",
-   "status": "ok",
-   "shows": 2,
-   "detail": "sent Thursday, December 17, 2026",
-   "tokens": [
-    13320,
-    636
-   ],
-   "examples": []
-  },
-  {
-   "name": "The Cutting Room",
-   "url": "https://www.thecuttingroomnyc.com/",
-   "read_url": "email: Upcoming Shows at the Cutting Room ",
-   "method": "newsletter",
-   "status": "ok",
-   "shows": 2,
-   "detail": "sent Wednesday, December 9, 2026",
-   "tokens": [
-    13949,
-    626
-   ],
-   "examples": []
-  },
-  {
-   "name": "The Delancey",
-   "url": "https://www.thedelancey.com/",
-   "read_url": "https://thedelancey.com/",
-   "method": "AI",
    "status": "ok",
    "shows": 1,
-   "detail": "calendar",
+   "detail": "sent Wednesday, December 23, 2026",
    "tokens": [
-    11392,
-    501
+    8919,
+    391
    ],
    "examples": []
   },
@@ -3127,11 +3250,11 @@
    "read_url": "https://thegreenroom42.venuetix.com/",
    "method": "AI",
    "status": "ok",
-   "shows": 2,
+   "shows": 1,
    "detail": "calendar",
    "tokens": [
-    14392,
-    666
+    14270,
+    384
    ],
    "examples": []
   },
@@ -3144,22 +3267,8 @@
    "shows": 1,
    "detail": "calendar; regular night from venues.json",
    "tokens": [
-    4227,
+    4203,
     128
-   ],
-   "examples": []
-  },
-  {
-   "name": "The Jazz Gallery",
-   "url": "https://jazzgallery.org/",
-   "read_url": "https://jazzgallery.org/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 2,
-   "detail": "calendar; +1 on second look",
-   "tokens": [
-    18732,
-    780
    ],
    "examples": []
   },
@@ -3172,8 +3281,8 @@
    "shows": 2,
    "detail": "None",
    "tokens": [
-    17897,
-    453
+    17896,
+    478
    ],
    "examples": []
   },
@@ -3184,35 +3293,12 @@
    "method": "AI",
    "status": "ok",
    "shows": 1,
-   "detail": "not_a_calendar; +1 on second look",
+   "detail": "not_a_calendar; regular night from venues.json",
    "tokens": [
-    10132,
-    440
+    9253,
+    136
    ],
    "examples": []
-  },
-  {
-   "name": "Union Hall",
-   "url": "https://www.unionhallny.com/",
-   "read_url": "https://unionhallny.com/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "None",
-   "tokens": [
-    23704,
-    364
-   ],
-   "examples": []
-  },
-  {
-   "name": "Union Pool",
-   "url": "https://www.union-pool.com/",
-   "read_url": "https://www.union-pool.com/calendar",
-   "method": "event data",
-   "status": "ok",
-   "shows": 1,
-   "detail": null
   },
   {
    "name": "Village Vanguard",
@@ -3223,22 +3309,8 @@
    "shows": 2,
    "detail": "calendar",
    "tokens": [
-    8051,
+    8050,
     380
-   ],
-   "examples": []
-  },
-  {
-   "name": "Wild Horses",
-   "url": "https://www.wildhorsesnyc.com/",
-   "read_url": "https://wildhorsesnyc.com/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 1,
-   "detail": "calendar",
-   "tokens": [
-    6734,
-    455
    ],
    "examples": []
   },
@@ -3252,56 +3324,13 @@
    "detail": null
   },
   {
-   "name": "Wonderville",
-   "url": "https://www.wonderville.nyc/",
-   "read_url": "https://www.wonderville.nyc/",
-   "method": "AI",
-   "status": "ok",
-   "shows": 2,
-   "detail": "calendar",
-   "tokens": [
-    8967,
-    781
-   ],
-   "examples": []
-  },
-  {
    "name": "Xanadu",
    "url": "https://www.xanadu.nyc/",
    "read_url": "https://www.xanadu.nyc/cal",
    "method": "event data",
    "status": "ok",
-   "shows": 1,
-   "detail": "left out 1 non-performance listing"
-  },
-  {
-   "name": "Zinc Bar",
-   "url": "https://www.zincbar.com/calendar/",
-   "read_url": "https://www.zincbar.com/calendar/",
-   "method": "AI",
-   "status": "ok",
    "shows": 2,
-   "detail": "calendar; dropped 2× time quote not found on page; +1 from event page https://www.zincbar.com/event/seoyeon-im-quartet-2/; +1 from event page https://www.zincbar.com/event/bryan-eng-trio-4/",
-   "tokens": [
-    10170,
-    840
-   ],
-   "examples": [
-    {
-     "title": "SEOYEON IM QUARTET",
-     "start_time": "",
-     "date_evidence": "December 23, 2026",
-     "time_evidence": "",
-     "why": "time quote not found on page"
-    },
-    {
-     "title": "BRYAN ENG TRIO",
-     "start_time": "",
-     "date_evidence": "December 23, 2026",
-     "time_evidence": "",
-     "why": "time quote not found on page"
-    }
-   ]
+   "detail": null
   }
  ]
 }
